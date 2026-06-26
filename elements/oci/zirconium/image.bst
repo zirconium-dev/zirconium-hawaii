@@ -56,6 +56,10 @@ config:
       # pam_securetty breaks root login with kmscon
       sed -i '/pam_securetty.so/d' /layer/etc/pam.d/* /layer/usr/lib/pam.d/*
 
+      # FIXME: remove this after next niri release
+    - |
+      sed -i 's/gnome-keyring;/oo7-portal;gnome-keyring;/' /layer/usr/share/xdg-desktop-portal/niri-portals.conf
+
     - |
       glib-compile-schemas /layer%{datadir}/glib-2.0/schemas
 
