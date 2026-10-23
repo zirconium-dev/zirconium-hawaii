@@ -3,14 +3,8 @@ kind: manual
 
 public:
   bst:
-    integration-commands:
-    - rm %{sysconfdir}/containers/policy.json   # this gets replaced by the one in zirconium/common.bst
-    - mv %{sysconfdir}/containers/registries.conf %{datadir}/containers/regstries.conf
-    - mkdir -p %{datadir}/containers/registries.d
-    - mkdir -p %{datadir}/containers/registries.conf.d
-    - mv %{sysconfdir}/containers/registries.d/* %{datadir}/containers/registries.d
-    - mv %{sysconfdir}/containers/registries.conf.d/* %{datadir}/containers/registries.conf.d
     overlap-whitelist:
+    - '%{datadir}/containers/policy.json'
     - '%{datadir}/xdg-terminal-exec/xdg-terminals.list'
     - '%{indep-libdir}/uupd/config.json'
 
