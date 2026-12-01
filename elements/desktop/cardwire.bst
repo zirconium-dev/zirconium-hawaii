@@ -11,12 +11,13 @@ environment:
 sources:
 - kind: git_repo
   url: github:OpenGamingCollective/cardwire.git
-  track: "*"
+  track: "v*"
   ref: v0.12.3-0-g92c3e96cddf9a062aba36d316aab73eefbf871e2
   exclude:
   - "*-rc*"
   - "*-alpha*"
   - "*-beta*"
+  - "*nightly"
 # cardwire needs a bpf-linker binary that is linked to llvm 23. FDSDK uses llvm 22 right now, so download a statically
 # linked binary that is linked with llvm 23. when fdsdk uses llvm 23, make bpf-linker into a separate built element
 - kind: anitya
