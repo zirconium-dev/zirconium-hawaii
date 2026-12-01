@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:zirconium-dev/zdots.git
   track: main
-  ref: 56fb6c9d4f0bcdcc6b696e3b8635df147c170991
+  ref: 9b428a50cca1009bf5832c07add2094bdb091af4
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/runtime-gnu.bst
