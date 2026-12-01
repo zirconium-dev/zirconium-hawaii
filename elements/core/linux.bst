@@ -8,12 +8,12 @@ sources:
   track: v7.3.*
   exclude:
   - '*-rc*'
-  ref: v7.3.5-0-g988117cc1bb17338c586a4e21ade88b5397eac33
+  ref: v7.3.6-0-g1a0388846138eda9f6eb4258ff227a223afc2f52
 - kind: patch_queue
   path: patches/linux/fdsdk
 - kind: remote_patch
   url: github_files:OpenGamingCollective/linux/releases/download/v%{ogc-patchset-version}/monolithic.patch
-  ref: 53a70c95b5ec5580c3780df6c03cfba732ece16cdd2e3aadd76d55d7c5f79650
+  ref: ecdbe704c90ed56321da042a3e67dd97660210f8db2536acc1202afeb4bda863
 # fixes btrfs fsverity issues on bootc composefs backend
 - kind: patch
   path: patches/linux/btrfs-fix-the-fsverity-callback-where-unexpected-ran.patch
@@ -44,7 +44,7 @@ build-depends:
 #   strict: true
 
 variables:
-  ogc-patchset-version: 7.3.5-ogc3
+  ogc-patchset-version: 7.3.6-ogc2
   extra-version: '-ogc.zirc-edge'
   bootdir: /boot
   kernel_arch: '%{arch}'
