@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:LuaJIT/LuaJIT.git
   track: v2.1
-  ref: 3bfb8fa4ab970b36d42d108ead04e92341c49998
+  ref: b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-make.bst
