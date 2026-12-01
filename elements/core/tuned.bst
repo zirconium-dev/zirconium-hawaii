@@ -6,7 +6,7 @@ sources:
   track: "v*.*.*"
   exclude:
   - "*-rc*"
-  ref: v2.28.0-0-ga4907c9af9ea0a29f208b8f024465af16a7c9cbf
+  ref: v2.29.0-0-g7e72aef7813cd69357b3e5ebd45bfcd90f018feb
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/runtime-gnu.bst

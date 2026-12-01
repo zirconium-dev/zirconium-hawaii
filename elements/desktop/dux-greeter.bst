@@ -8,7 +8,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-greeter.git
   track: 'master'
-  ref: v2.1.0-25-ga25b9e594f937166b6b7978f8de6b3faec76863d
+  ref: v2.1.0-26-gd332a3e639cfa5e2b6468c95f251784ef74aa0f8
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
