@@ -9,3 +9,6 @@ sources:
 config:
   overrides:
     freedesktop-sdk.bst: freedesktop-sdk.bst
+
+    # distrobox-next
+    components/distrobox.bst: cli/distrobox.bst
