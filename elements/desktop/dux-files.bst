@@ -4,11 +4,11 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-files.git
   track: master
-  ref: v2.1.0-88-g907c47dccebba467edde6a6803ce9ef817613d9b
+  ref: v2.1.0-98-g2a0e6bc7ff547bbbeae84b52a0ed299ab695d4ee
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: 81ab27c55fece59670b2ae2473f7b3f3a55b4d61
+  ref: 9f8b07877a5e105ba6939cb529044c2b81721adf
 - kind: go_mod_vendor
   directory: core
   ref:

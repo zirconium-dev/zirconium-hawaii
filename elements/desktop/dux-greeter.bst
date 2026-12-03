@@ -8,11 +8,11 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-greeter.git
   track: 'master'
-  ref: v2.1.0-26-gd332a3e639cfa5e2b6468c95f251784ef74aa0f8
+  ref: v2.1.0-27-g97ece6d35c924def466ee72e1ce1c61f1f59c845
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: 73bd713f8603bd65864c76dc820f2120b7b82f22
+  ref: 9f8b07877a5e105ba6939cb529044c2b81721adf
 - kind: local
   path: files/dux-greeter
 - kind: go_mod_vendor

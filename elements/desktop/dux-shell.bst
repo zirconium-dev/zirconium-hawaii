@@ -8,17 +8,14 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: master
-  ref: v2.1.0-383-g3ce8bff2c0a6b669115cebf672d8297e2203117f
+  ref: v2.1.0-412-gae8b899372eb5eb6ad7246f29de540e9ebd48bb5
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: b49d077946e3e25f2bd7b0fc389e3bee07fb1dbc
+  ref: 9f8b07877a5e105ba6939cb529044c2b81721adf
 - kind: go_mod_vendor
   directory: core
   ref:
-  - module: filippo.io/edwards25519
-    version: v1.2.0
-    sha256sum: 98f2d3ca9b88daa031b0fb2fb521b7ea386af1fed61b6f445a20bef7fa381c17
   - module: github.com/Microsoft/go-winio
     version: v0.6.4
     sha256sum: 0bb0285b68150970584752c9792137af693579c51ae5ff9c082d031f5b9cfdf1
@@ -89,8 +86,8 @@ sources:
     version: v2.9.1
     sha256sum: a2d0cc692915eb3a0558fe4afae2596d8d86497ad95d59f589f4d57306dbb76d
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261118091927-e4b83830a19d
-    sha256sum: 27417925b3c58d849618d9e2467aa7383436e98493335f321ec0ea632c5ffc8b
+    version: v1.6.3-0.20261202183454-116db5a4361f
+    sha256sum: 44a7875862f2252f2743a12b8b3868fcb80a85643e805ce9ec0b7023ba5527d3
   - module: github.com/duxlabs-dev/dux-gop
     version: v1.6.3-0.20261109210928-78bcf7637c2a
     sha256sum: 6782c2889df814fb5691f98a5f6b59721f4cd94fcac13f3486baf8762149a43e
@@ -106,9 +103,6 @@ sources:
   - module: github.com/fogleman/gg
     version: v1.3.0
     sha256sum: 792f7a3ea9eea31b7947dabaf9d5a307389245069078e4bf435d76cb0505439c
-  - module: github.com/frankban/quicktest
-    version: v1.14.6
-    sha256sum: 8c7377023523780b2a6508f3c06bd3bbefd3dda064533ad6ff6724986234988d
   - module: github.com/fsnotify/fsnotify
     version: v1.10.1
     sha256sum: b2c6a334e0d518da2e046066bdd9da34cb26bad6df9f17701802d3de522ab016
@@ -133,9 +127,6 @@ sources:
   - module: github.com/go-git/go-git/v6
     version: v6.0.0-beta.1
     sha256sum: 2d5ea038d470765ff92ab32ee964e42dc103d31b22ad73ae1daa903d2b83505c
-  - module: github.com/go-json-experiment/json
-    version: v0.0.0-20260820222146-c27c302e5fc3
-    sha256sum: 7cde0df93446eb825784b1af82c0af1fe0306008abf343342b9857df4250698e
   - module: github.com/go-logfmt/logfmt
     version: v0.6.1
     sha256sum: 20f61151ffe33e64602b3a0db4eaed9ef60a84398a4a495a7434ffb90635751b
@@ -154,9 +145,6 @@ sources:
   - module: github.com/google/uuid
     version: v1.6.0
     sha256sum: d0f02f377217f42702e259684e06441edbf5140dddcc34ba9bea56038b38a6ed
-  - module: github.com/hdevalence/ed25519consensus
-    version: v0.2.0
-    sha256sum: 111cafade3ba9c7c3adf66b6a424386e30829c46c60b80dabe288e1837d30e33
   - module: github.com/hexops/gotextdiff
     version: v1.0.3
     sha256sum: a10c3942f09bc5132268d22d4bb9d0c1849122d533fe8cdf65ea69da05cebbaf
@@ -283,9 +271,6 @@ sources:
   - module: go.yaml.in/yaml/v3
     version: v3.0.5
     sha256sum: f2d70caa35f66283aec58b889af8c5f07c374c5934be27a738c1215263e19205
-  - module: go4.org/mem
-    version: v0.0.0-20240501181205-ae6ca9944745
-    sha256sum: 9b5037a57122457fdc5c2c0a31e3996b44cf9dfcdee5c53ed72adfd88d077795
   - module: golang.org/x/crypto
     version: v0.58.0
     sha256sum: b0a45594cda20ddb4264d84aeff9b588b8570bf6a2833c51a0b821734a298d95
@@ -295,9 +280,6 @@ sources:
   - module: golang.org/x/image
     version: v0.47.0
     sha256sum: 3666e9fe5b8d6110471d649641e680bb117c86495d0aa2c4d8673e87d9ac6c3c
-  - module: golang.org/x/mod
-    version: v0.42.0
-    sha256sum: 2770e372e42c30dd498d63bb094fe257edfad6882c611f8e0d82925feac159f3
   - module: golang.org/x/net
     version: v0.61.0
     sha256sum: f6843a98d608298e48a6ca287292c9a6fae066284050ce174d5ffb781c9b3dcf
@@ -319,10 +301,6 @@ sources:
   - module: gopkg.in/yaml.v3
     version: v3.0.1
     sha256sum: aab8fbc4e6300ea08e6afe1caea18a21c90c79f489f52c53e2f20431f1a9a015
-  - module: tailscale.com
-    version: v1.104.1
-    sha256sum: 648ad9fb1ecb2e4075fa46be7a0e01568d666cc1161d02c76ace48d8e41da6c4
-
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-make.bst
 - freedesktop-sdk.bst:components/git.bst
