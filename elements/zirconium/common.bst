@@ -13,7 +13,7 @@ sources:
 - kind: git_repo
   url: github:zirconium-dev/zirconium.git
   track: main
-  ref: adbb846d0692c665d96a80da9ad12ae26597ddc3
+  ref: 1ac08114cf033bd5442b942db3f247f8a3627250
 - kind: local
   path: files/zirconium/policy.json
 
@@ -51,6 +51,7 @@ config:
     install -Dm0644 mkosi.profiles/zirconium-bootc-ostree/mkosi.extra%{datadir}/containers/registries.d/zirconium-dev.yaml -t "%{install-root}%{datadir}/containers/registries.d"
     install -Dm0644 mkosi.extra%{datadir}/dms/cli-policy.json -t "%{install-root}%{datadir}/dms"
     install -Dm0644 mkosi.profiles/bootc-ostree/mkosi.extra%{indep-libdir}/uupd/config.json -t "%{install-root}%{indep-libdir}/uupd"
+    install -Dm0644 mkosi.extra%{datadir}/factory/etc/xdg/fastfetch/config.jsonc -t "%{install-root}%{sysconfdir}/xdg/fastfetch"
 
     # pam stuff
     install -Dm0644 mkosi.extra%{datadir}/greetd/greetd-spawn.pam_env.conf -t "%{install-root}%{datadir}/greetd"

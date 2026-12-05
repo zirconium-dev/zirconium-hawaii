@@ -8,11 +8,11 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: master
-  ref: v2.1.0-412-gae8b899372eb5eb6ad7246f29de540e9ebd48bb5
+  ref: v2.1.0-443-gcb88a3749ed2f48c75cfb3cd0143c42bca852707
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: 9f8b07877a5e105ba6939cb529044c2b81721adf
+  ref: 562a3b6881202f851ca8eb38a6fb0a3720e96037
 - kind: go_mod_vendor
   directory: core
   ref:

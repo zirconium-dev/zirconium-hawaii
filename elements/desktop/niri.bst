@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:niri-wm/niri.git
   track: main
-  ref: v26.04-346-g0e0d706c3bb7efec978ae4d16190a1c85755dbea
+  ref: v26.04-352-gcdd93aa124872d7e6e13a8bac95522e688d7583d
 - kind: cargo2
   ref:
   - kind: registry

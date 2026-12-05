@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-icons.git
   track: master
-  ref: v0.2.0-1-g1a9c30395e37af8333e3bd67c465650f4ae18111
+  ref: v0.2.0-2-g223c6e3887296dddf0af1e929d1132f5df13bd47
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-make.bst

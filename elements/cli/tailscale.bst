@@ -6,7 +6,7 @@ sources:
   track: v*
   exclude:
   - "*-pre"
-  ref: v1.106.3-0-g7e9999a533f50c39f18919e1879bc48cd963036c
+  ref: v1.106.4-0-g495fc46e0376ace00c2c941cafd9d43a7be01e73
 - kind: go_mod_vendor
   ref:
   - module: 4d63.com/gocheckcompilerdirectives
@@ -1555,8 +1555,8 @@ sources:
     version: v0.0.0-20240214030419-6fbb0a674ee6
     sha256sum: 4c3b4bd7e0866fa7004f911da3a0a57693fbf641b5f397ed55805ff604a98547
   - module: github.com/tailscale/wireguard-go
-    version: v0.0.0-20261121000637-a8c4fbf26d6c
-    sha256sum: d7d31da7677c1d49ee3655d0e6ced1462ff0b3922b02425ede3dc11fdb60a495
+    version: v0.0.0-20261204003109-5d2f71d36889
+    sha256sum: dc4092a612514cd6376c9c098936cd8e5d010b89ad81607b06e5df17e9c73e0e
   - module: github.com/tailscale/xnet
     version: v0.0.0-20240729143630-8497ac4dab2e
     sha256sum: 438abf28ce5fb03adf529c2cb57a451f9b243c4a2a181d9d06cdb61bb10960e7
