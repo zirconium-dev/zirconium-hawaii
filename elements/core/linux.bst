@@ -8,7 +8,7 @@ sources:
   track: "v*-ogc*"
   exclude:
   - '*-rc*'
-  ref: v7.3.6-ogc2-0-g7a3cc79a446d0defb3cdf502a2a4d0fefb029e07
+  ref: v7.3.6-ogc5-0-g6795258ab2917fa00c0d8971fc3e39dbaf866ef5
 - kind: patch_queue
   path: patches/linux/fdsdk
 - kind: git_repo
@@ -17,7 +17,7 @@ sources:
   track: "v*-ogc*"
   exclude:
   - "*-rc*"
-  ref: v7.3.6-ogc2-0-g53cfe7da9f441d9c19111296b7e801ed81687827
+  ref: v7.3.6-ogc5-0-g53cfe7da9f441d9c19111296b7e801ed81687827
   # FIXME: eventually use FDSDK's config + our own instead of pulling Fedora's config
 - kind: remote
   (?):
