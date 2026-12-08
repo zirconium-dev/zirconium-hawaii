@@ -4,18 +4,11 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-icons.git
   track: master
-  ref: v0.2.0-2-g223c6e3887296dddf0af1e929d1132f5df13bd47
+  ref: v0.3.2-0-g737d01ada9f2755a72bd1cfe319463831a5b16cb
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-make.bst
+- freedesktop-sdk.bst:components/go.bst
 
 depends:
-- freedesktop-sdk.bst:components/python3.bst
-
-config:
-  build-commands:
-  - |
-    # blank
-  install-commands:
-    (>):
-    - sed -i '1s|^#!/usr/bin/env python3|#!/usr/bin/python3|' %{install-root}%{datadir}/dux-icons/scripts/build.py
+- freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
