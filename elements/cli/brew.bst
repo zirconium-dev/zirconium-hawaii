@@ -4,7 +4,7 @@ sources:
 - kind: docker
   url: ghcr:ublue-os/brew
   track: latest
-  ref: 93debfe361bb4e6f36d225ccf6ecdce78a7708463f0d33dbc20c0d54f1bac10e
+  ref: a0af46ae477b366f1a39274b14e7fd724bf7f2ebc1f2c64eb4413f26d3509a73
 
 config:
   source: /system_files

@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:OpenGamingCollective/xonedo.git
   track: master
-  ref: 982cbcb019ae4d2bee5ae69385223409ee555c88
+  ref: v0.5.8-ogc1-0-g36a2a87d9d3604a8ee61f50d846cdb72d96c9f7a
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/runtime-gnu.bst

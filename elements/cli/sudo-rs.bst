@@ -7,7 +7,7 @@ sources:
   exclude:
   - "*-dev*"
   - "*-man*"
-  ref: v0.2.15-0-ge4cfa9cf7b71e287dd5046633c0f5276072d147d
+  ref: v0.2.16-0-g2213dbc7fbf370de0032a1c7107ace62d44c453b
 - kind: local
   path: files/sudo-rs
 - kind: cargo2
@@ -18,8 +18,8 @@ sources:
     sha: e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b
   - kind: registry
     name: libc
-    version: 0.2.189
-    sha: 3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2
+    version: 0.2.191
+    sha: 65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-make.bst
 - freedesktop-sdk.bst:components/rust.bst
