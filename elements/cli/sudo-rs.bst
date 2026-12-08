@@ -38,6 +38,7 @@ public:
       chmod 4755 "${sysroot}%{bindir}/sudo"
 
 environment:
+  SUDO_RS_SUDOERS_PATH: '%{indep-libdir}'
   MAXJOBS: '%{max-jobs}'
 
 environment-nocache:
@@ -53,9 +54,10 @@ config:
     install -Dm0755 target/release/visudo -t "%{install-root}%{bindir}"
     ln -s sudo "%{install-root}%{bindir}/sudoedit"
 
-    install -Dm0600 sudoers -t "%{install-root}%{sysconfdir}"
+    install -Dm0600 sudoers -t "%{install-root}%{indep-libdir}"
     install -Dm0644 sudo.pam "%{install-root}%{indep-libdir}/pam.d/sudo"
     install -dm0700 "%{install-root}%{sysconfdir}/sudoers.d"
+    install -dm0700 "%{install-root}%{indep-libdir}/sudoers.d"
 
   # manpages
   - |

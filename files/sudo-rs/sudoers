@@ -35,10 +35,11 @@ Defaults secure_path="/usr/sbin:/usr/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 root ALL=(ALL:ALL) ALL
 
 ## Allow members of group wheel to execute any command
-# %wheel ALL=(ALL:ALL) ALL
+%wheel ALL=(ALL:ALL) ALL
 
 ## Same thing without a password
 # %wheel ALL=(ALL:ALL) NOPASSWD: ALL
 
 ## Read drop-in files from /etc/sudoers.d
 @includedir /etc/sudoers.d
+@includedir /usr/lib/sudoers.d

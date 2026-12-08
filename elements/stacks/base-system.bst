@@ -67,7 +67,6 @@ depends:
   - freedesktop-sdk.bst:components/xfsprogs.bst
   - freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
   - freedesktop-sdk.bst:vm/base-filesystem.bst
-  - freedesktop-sdk.bst:vm/config/sudo.bst
   - freedesktop-sdk.bst:vm/config/systemd-homed-firstboot.bst
   - freedesktop-sdk-extra.bst:components/android-udev-rules.bst
   - freedesktop-sdk-extra.bst:components/distrobox.bst
