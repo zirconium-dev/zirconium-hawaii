@@ -6,12 +6,12 @@ sources:
   track: '*.*.*-ogc*'
   ref: 3.17.0-ogc1-0-g4246b87f49d6116d5f863131dcc401fc52840644
 # meson subprojects
-- kind: git_repo
-  directory: subprojects/glm
+- kind: meson_wrap_git
+  name: glm
   url: github:g-truc/glm.git
   ref: 0af55ccecd98d4e5a8d1fad7de25ba429d60e863
-- kind: git_repo
-  directory: subprojects/stb
+- kind: meson_wrap_git
+  name: stb
   url: github:nothings/stb.git
   ref: 5736b15f7ea0ffb08dd38af21067c314d6a3aae9
 # git submodules
