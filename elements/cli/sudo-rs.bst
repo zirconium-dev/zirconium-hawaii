@@ -33,7 +33,8 @@ public:
     script: |
       #!/bin/bash
       sysroot="${1}"
-      chmod 0600 "${sysroot}%{sysconfdir}/sudoers"
+      chmod 0600 "${sysroot}%{indep-libdir}/sudoers"
+      chmod 0600 "${sysroot}%{indep-libdir}/sudoers.d"/*
       chmod 0600 "${sysroot}%{sysconfdir}/sudoers.d"/*
       chmod 4755 "${sysroot}%{bindir}/sudo"
 
