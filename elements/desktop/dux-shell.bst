@@ -8,11 +8,11 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: master
-  ref: v2.1.0-486-g8f65da3e27c8ce61cea53dac5d5fb23bdc40043f
+  ref: v2.1.0-531-g2e04a1ef5beb356046575a76f048642b615d0bee
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: 0ed185d2d8e9439a607eefcd584eebe343c2abf8
+  ref: c2bc2df44ca1fc2b8247b40fbefc4b5e1393ea86
 - kind: go_mod_vendor
   directory: core
   ref:
@@ -89,8 +89,8 @@ sources:
     version: v1.6.3-0.20261207150840-3dcbc84bcc49
     sha256sum: 09791e205c89c09dbb77426c99ac16db05221e884f60c3295f39caf014515d0f
   - module: github.com/duxlabs-dev/dux-gop
-    version: v1.6.3-0.20261109210928-78bcf7637c2a
-    sha256sum: 6782c2889df814fb5691f98a5f6b59721f4cd94fcac13f3486baf8762149a43e
+    version: v1.6.3-0.20261209152811-ddcad6216901
+    sha256sum: 579f34aeebc708ec0672e6dcc5068420ce58cda778f80b2768e309ea8b7c4b2d
   - module: github.com/duxlabs-dev/dux-icons
     version: v0.3.2
     sha256sum: 2f557cc6a50e90bb5b0ec185854179204db59b08502bbc7bed12e9d0f8b9742b
@@ -178,9 +178,6 @@ sources:
   - module: github.com/mattn/go-isatty
     version: v0.0.24
     sha256sum: 4fcffec0bae0ad4af7bf96e2497a817d85de64af19ffe31d82bda362148234b8
-  - module: github.com/mattn/go-localereader
-    version: v0.0.2-0.20220822084749-2491eb6c1c75
-    sha256sum: 463b9774db65b769ec675e235f69f1c4a2e433e821374c8620e66669bde5240f
   - module: github.com/mattn/go-runewidth
     version: v0.0.31
     sha256sum: 96e004d61b6755f0190ae250c3ce8aa2d2e73968d0b31236f4dc54477d65bc00
