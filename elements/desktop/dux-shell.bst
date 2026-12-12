@@ -8,7 +8,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: master
-  ref: v2.1.0-531-g2e04a1ef5beb356046575a76f048642b615d0bee
+  ref: v2.1.0-532-gebf763cd3c821f79f2d4a91a3a233f3654464a76
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
@@ -86,8 +86,8 @@ sources:
     version: v2.9.1
     sha256sum: a2d0cc692915eb3a0558fe4afae2596d8d86497ad95d59f589f4d57306dbb76d
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261207150840-3dcbc84bcc49
-    sha256sum: 09791e205c89c09dbb77426c99ac16db05221e884f60c3295f39caf014515d0f
+    version: v1.6.3-0.20261209145820-38c68ff4fc02
+    sha256sum: 9d5ca7e4fd41c8688e383fdc406a556de93d398bef8f62ec9b2e22df2361d667
   - module: github.com/duxlabs-dev/dux-gop
     version: v1.6.3-0.20261209152811-ddcad6216901
     sha256sum: 579f34aeebc708ec0672e6dcc5068420ce58cda778f80b2768e309ea8b7c4b2d
@@ -178,6 +178,9 @@ sources:
   - module: github.com/mattn/go-isatty
     version: v0.0.24
     sha256sum: 4fcffec0bae0ad4af7bf96e2497a817d85de64af19ffe31d82bda362148234b8
+  - module: github.com/mattn/go-localereader
+    version: v0.0.2-0.20220822084749-2491eb6c1c75
+    sha256sum: 463b9774db65b769ec675e235f69f1c4a2e433e821374c8620e66669bde5240f
   - module: github.com/mattn/go-runewidth
     version: v0.0.31
     sha256sum: 96e004d61b6755f0190ae250c3ce8aa2d2e73968d0b31236f4dc54477d65bc00

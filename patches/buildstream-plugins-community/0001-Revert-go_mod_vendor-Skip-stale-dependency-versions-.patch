@@ -1,0 +1,65 @@
+From 233128d0e501c04af782d68d8b24ddff567321ec Mon Sep 17 00:00:00 2001
+From: Hec <hec@heccraft.com>
+Date: Sat, 12 Dec 2026 14:26:39 -0500
+Subject: [PATCH] Revert "go_mod_vendor: Skip stale dependency versions when
+ tracking"
+
+This reverts commit 80d809e2a7ac52a05d8cabac878cede5467e0c4d.
+---
+ .../sources/_go_utils.py                              |  4 ++--
+ .../sources/go_mod_vendor.py                          | 11 -----------
+ 2 files changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/src/buildstream_plugins_community/sources/_go_utils.py b/src/buildstream_plugins_community/sources/_go_utils.py
+index 0cd9a1a..6f64c36 100644
+--- a/src/buildstream_plugins_community/sources/_go_utils.py
++++ b/src/buildstream_plugins_community/sources/_go_utils.py
+@@ -75,14 +75,14 @@ def parse_go_mod(directory):
+     explicitly needed
+     """
+     go_mod = os.path.join(directory, "go.mod")
+-    explicit_modules = {}
++    explicit_modules = []
+     replacements = {}
+ 
+     with open(go_mod, encoding="utf-8") as f:
+         for line in f:
+             parts = line.split()
+             if len(parts) > 1 and parts[1].startswith("v"):
+-                explicit_modules[parts[0]] = parts[1]
++                explicit_modules.append(parts[0])
+ 
+             # Four variants are possible, we only support the first one for now
+             # replace module-path module-version => replacement-path replacement-version
+diff --git a/src/buildstream_plugins_community/sources/go_mod_vendor.py b/src/buildstream_plugins_community/sources/go_mod_vendor.py
+index b0d66af..af5cecf 100644
+--- a/src/buildstream_plugins_community/sources/go_mod_vendor.py
++++ b/src/buildstream_plugins_community/sources/go_mod_vendor.py
+@@ -132,7 +132,6 @@ class GoModVendorSource(Source):
+     def track(self, previous_sources_dir):
+         go_sum = os.path.join(previous_sources_dir, "go.sum")
+         ref = []
+-        explicit_modules, replacements = parse_go_mod(previous_sources_dir)
+ 
+         with open(go_sum, encoding="utf-8") as f:
+             for line in f:
+@@ -142,16 +141,6 @@ class GoModVendorSource(Source):
+                     # We ignore these for now
+                     continue
+ 
+-                orig_module, orig_version = replacements.get(
+-                    (module, version), (module, version)
+-                )
+-                # go.sum can retain versions no longer required by go.mod.
+-                if (
+-                    orig_module in explicit_modules
+-                    and explicit_modules[orig_module] != orig_version
+-                ):
+-                    continue
+-
+                 # We need to download the file to store its sha256sum
+                 fetcher = GoModuleFetcher(
+                     self, module, version, guesser=self.guesser
+-- 
+2.56.1
+
