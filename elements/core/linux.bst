@@ -14,9 +14,6 @@ sources:
 - kind: remote_patch
   url: github_files:OpenGamingCollective/linux/releases/download/v%{ogc-patchset-version}/monolithic.patch
   ref: 5d9dc028b5eda88429c6e2e70795dc7ac909997975fdf17408284b2c1bfba185
-# fixes btrfs fsverity issues on bootc composefs backend
-- kind: patch
-  path: patches/linux/btrfs-fix-the-fsverity-callback-where-unexpected-ran.patch
 - kind: local
   path: files/linux/config-utils.sh
 - kind: local
