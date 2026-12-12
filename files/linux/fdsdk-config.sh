@@ -2069,6 +2069,11 @@ module HID_RMI
 # Touchscreen for OnePlus 6
 module RMI4_I2C
 module RMI4_SMB
+module RMI4_SPI
+enable RMI4_F1A
+enable RMI4_F21
+enable RMI4_F34
+enable RMI4_F54
 enable RMI4_F55
 module HID_ROCCAT
 module HID_SAITEK
@@ -2116,6 +2121,58 @@ case "$arch" in
         module AMD_SFH_HID
     ;;
 esac
+
+module HID_A4TECH
+module HID_APPLE
+module HID_BELKIN
+module HID_CHERRY
+module HID_CHICONY
+module HID_CYPRESS
+module HID_EVISION
+module HID_EZKEY
+module HID_GOODIX_SPI
+module HID_GOOGLE_HAMMER
+module HID_GOOGLE_STADIA_FF
+module HID_KYSONA
+module HID_VRC2
+module HID_XIAOMI
+module HID_ITE
+module HID_KENSINGTON
+module HID_LENOVO_GO
+module HID_LENOVO_GO_S
+module HID_LETSKETCH
+module HID_MEGAWORLD_FF
+module HID_RAKK
+module HID_REDRAGON
+module HID_MICROSOFT
+module HID_MONTEREY
+module HID_NVIDIA_SHIELD
+module HID_OXP
+module HID_PXRC
+module HID_RAPOO
+module HID_RAZER
+module HID_SIGMAMICRO
+module HID_TOPRE
+enable HID_PID
+module HID_UNIVERSAL_PIDFF
+module HID_WINWING
+module HID_SENSOR_CUSTOM_SENSOR
+module HID_MCP2200
+module HID_HUAWEI
+module HID_SENSOR_HUMIDITY
+module HID_SENSOR_PROX
+module HID_SENSOR_CUSTOM_INTEL_HINGE
+module HID_SENSOR_PRESS
+
+case "$arch" in
+    x86_64)
+        module HID_APPLETB_BL
+        module HID_APPLETB_KBD
+    ;;
+esac
+
+enable HID_HAPTIC
+enable HID_BPF
 
 # Mice
 module MOUSE_APPLETOUCH
