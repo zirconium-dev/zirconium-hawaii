@@ -9,7 +9,7 @@ sources:
   - "*-rc*"
   - "*-alpha*"
   - "*-lts*"
-  ref: v6.32.0-0-gdb1d1d0a089dd7209fff86f1e763f9997d64b879
+  ref: v6.33.0-0-gb16ee082514bd2209be42f01cdc0fa528ce9510b
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-cmake.bst

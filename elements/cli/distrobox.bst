@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:89luca89/distrobox.git
   track: main
-  ref: 2.0.0-rc.5-9-gaace0cb034782bfd8490953c2ac4caf95485fb33
+  ref: 2.0.0-rc.5-12-ge23654ad55679747a04769eb129e1d84bb53f2f8
 - kind: go_mod_vendor
   ref:
   - module: github.com/stretchr/testify
