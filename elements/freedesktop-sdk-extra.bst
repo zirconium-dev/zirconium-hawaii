@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: gitlab:freedesktop-sdk/freedesktop-sdk-extra.git
   track: main
-  ref: freedesktop-sdk-extra-26.08.6-3-gbb2eb552a2dc026ce5b2f8dba1205c66e56217ca
+  ref: freedesktop-sdk-extra-26.08.6-91-gdd1d6a7c4b0b02e4d4f5264a2382976f17692953
 
 config:
   overrides:
