@@ -10,7 +10,7 @@ sources:
 - kind: git_repo
   url: github:OpenGamingCollective/gamescope-session.git
   track: main
-  ref: 08e65a62ed3d7acc6ae17db637091d402a55ae2a
+  ref: c285a78040e3cc4ec8bbd8b45d497379f664628c
 
 variables:
   strip-binaries: ""

@@ -13,7 +13,7 @@ sources:
 - kind: git_repo
   url: github:zirconium-dev/zirconium.git
   track: main
-  ref: 1ac08114cf033bd5442b942db3f247f8a3627250
+  ref: ca37cf51907c6f4c5f1e6959619679aa3b63ecc7
 - kind: local
   path: files/zirconium/policy.json
 
@@ -63,9 +63,6 @@ config:
     install -Dm0644 mkosi.extra/usr/lib/tmpfiles.d/99-dms-greeter.conf -t "%{install-root}%{indep-libdir}/tmpfiles.d"
 
     install -Dm0644 "mkosi.extra/usr/lib/systemd/system/flatpak-preinstall.service" -t "%{install-root}%{indep-libdir}/systemd/system"
-  - |
-    # FIXME: re-add when fcitx5 support is in Hawaii
-    rm -f "%{install-root}%{sysconfdir}/profile.d/fcitx5.sh"
   - |
     %{install-extra}
 

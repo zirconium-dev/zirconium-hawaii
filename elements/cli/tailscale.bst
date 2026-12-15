@@ -6,7 +6,7 @@ sources:
   track: v*
   exclude:
   - "*-pre"
-  ref: v1.106.4-0-g495fc46e0376ace00c2c941cafd9d43a7be01e73
+  ref: v1.106.5-0-g9427c4b5d01e9f0374794cfa58dd3afd987f617a
 - kind: go_mod_vendor
   ref:
   - module: 4d63.com/gocheckcompilerdirectives
