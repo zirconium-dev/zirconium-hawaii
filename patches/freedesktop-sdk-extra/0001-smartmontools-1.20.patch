@@ -1,0 +1,25 @@
+From d562a7df6b0e6a524d39408813fd29dacfca127e Mon Sep 17 00:00:00 2001
+From: Hec <hec@heccraft.com>
+Date: Tue, 15 Dec 2026 00:22:37 -0500
+Subject: [PATCH] smartmontools: allow automake 1.20
+
+---
+ patches/smartmontools/0001-use-automake-1.18.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/patches/smartmontools/0001-use-automake-1.18.patch b/patches/smartmontools/0001-use-automake-1.18.patch
+index b3a7df2..d9f4677 100644
+--- a/patches/smartmontools/0001-use-automake-1.18.patch
++++ b/patches/smartmontools/0001-use-automake-1.18.patch
+@@ -16,7 +16,7 @@ index ad80e708..4fe7e4a1 100755
+  else
+    maxver=
+ -  for v in 1.17 1.16 1.15 1.14 1.13; do
+-+  for v in 1.18 1.17 1.16 1.15 1.14 1.13; do
+++  for v in 1.20 1.19 1.18 1.17 1.16 1.15 1.14 1.13; do
+      minver=$v; test -n "$maxver" || maxver=$v
+      ver=$(automake-$v --version 2>/dev/null) || continue
+      AUTOMAKE="automake-$v"
+-- 
+2.56.1
+
