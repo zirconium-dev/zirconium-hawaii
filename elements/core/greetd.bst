@@ -275,6 +275,6 @@ config:
     make -C man DESTDIR="%{install-root}" PREFIX="%{prefix}" install
     install -Dm0755 target/release/greetd -t "%{install-root}%{bindir}"
     install -Dm0644 greetd.service -t "%{install-root}%{prefix}/lib/systemd/system"
-    install -Dm0644 greetd.pam "%{install-root}%{sysconfdir}/pam.d/greetd"
+    install -Dm0644 greetd.pam "%{install-root}%{indep-libdir}/pam.d/greetd"
   - |
     %{install-extra}
