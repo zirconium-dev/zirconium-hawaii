@@ -1,0 +1,27 @@
+From c7a2216fe84dfa530ecac3df543befc014686695 Mon Sep 17 00:00:00 2001
+From: Hec <hec@heccraft.com>
+Date: Mon, 14 Dec 2026 23:05:49 -0500
+Subject: [PATCH] Downgrade gvfs to support glib 2.90
+
+We're using FDSDK's glib instead of GNOME's glib, so it's a little bit
+older since it isn't tracking pre-releases.
+---
+ elements/sdk-deps/gvfs.bst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/elements/sdk-deps/gvfs.bst b/elements/sdk-deps/gvfs.bst
+index b5b18d9e9..d10e397ca 100644
+--- a/elements/sdk-deps/gvfs.bst
++++ b/elements/sdk-deps/gvfs.bst
+@@ -4,7 +4,7 @@ sources:
+ - kind: git_repo
+   url: gnome:gvfs.git
+   track: master
+-  ref: 1.62.0-34-g5c598f1a72447b7a48c18ba50ad12ec310fe6d1f
++  ref: 1.62.0-21-gf2a8f147c77bc239901df2fc97ec365bc12bfbcd
+ 
+ build-depends:
+ - (@): include/gcc-for-recc.yml
+-- 
+2.56.1
+
