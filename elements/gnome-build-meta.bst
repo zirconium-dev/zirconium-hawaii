@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: gnome:gnome-build-meta.git
   track: gnome-51
-  ref: 51.1-68-g73b7ac9f125bcd2e25c7e049e50c236596223684
+  ref: 51.2-2-g8e34f984977d9dc8843b407649ea6dcc8b881c3c
 - kind: patch_queue
   path: patches/gnome-build-meta
 
