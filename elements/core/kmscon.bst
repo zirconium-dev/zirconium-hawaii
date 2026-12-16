@@ -7,6 +7,8 @@ sources:
   url: github:kmscon/kmscon.git
   track: 'v*'
   ref: v10.1.3-0-g690243bc900a5c27d2ac2562514b868fc37ba155
+  exclude:
+  - '*rc*'
 - kind: local
   path: files/kmscon/80-kmscon.preset
 - kind: local
