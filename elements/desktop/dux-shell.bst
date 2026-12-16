@@ -311,7 +311,7 @@ build-depends:
 - freedesktop-sdk.bst:components/tar.bst
 
 depends:
-- deps/dux-qt-base.bst
+- deps/dux-qt-runtime.bst
 - deps/qt6-qtmultimedia.bst
 
 runtime-depends:

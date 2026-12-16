@@ -203,7 +203,7 @@ build-depends:
 - freedesktop-sdk.bst:components/tar.bst
 
 depends:
-- deps/dux-qt-base.bst
+- deps/dux-qt-runtime.bst
 
 variables:
   make-args: build GOFLAGS="${GOFLAGS}" BUILD_TIME=2011-11-10_15:00:00

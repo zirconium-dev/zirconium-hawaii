@@ -2,7 +2,7 @@ kind: cmake
 
 sources:
 - kind: git_repo
-  url: github:duxlabs-dev/dux-qt-base.git
+  url: github:duxlabs-dev/dux-qt-runtime.git
   track: master
   ref: v0.4.80-0-gbd5007cdabcd33ad21a600f914a3fd0502383839
 

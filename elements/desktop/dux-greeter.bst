@@ -112,7 +112,7 @@ build-depends:
 - freedesktop-sdk.bst:components/tar.bst
 
 depends:
-- deps/dux-qt-base.bst
+- deps/dux-qt-runtime.bst
 
 runtime-depends:
 - core/greetd.bst
