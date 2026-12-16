@@ -1,0 +1,1189 @@
+From d5b6c7258678ccee6b6fb15df5756bcec929eb05 Mon Sep 17 00:00:00 2001
+From: Hec <hec@heccraft.com>
+Date: Thu, 3 Sep 2026 00:35:13 -0400
+Subject: [PATCH] Revert "Replace gnome-keyring with oo7"
+
+This reverts commit 528af16d740c830045312774be441b0bb8205076.
+---
+ elements/core-deps/gcr-3.bst                  |  39 +
+ elements/core-deps/oo7-daemon.bst             |  24 -
+ elements/core-deps/oo7-pam.bst                |  15 -
+ elements/core-deps/oo7-portal.bst             |  15 -
+ elements/core-deps/oo7.inc                    | 867 ------------------
+ elements/core/gnome-initial-setup.bst         |   1 +
+ elements/core/gnome-keyring.bst               |  26 +
+ elements/core/meta-gnome-core-os-services.bst |   3 -
+ elements/core/meta-gnome-core-shell.bst       |   1 +
+ elements/gnomeos-deps/deps.bst                |   2 -
+ elements/gnomeos-deps/oo7-cli.bst             |  15 -
+ files/gdm/gdm-autologin.pam                   |   4 +-
+ files/gdm/gdm-password.pam                    |   6 +-
+ files/gdm/gdm-pin.pam                         |   4 +-
+ 14 files changed, 74 insertions(+), 948 deletions(-)
+ create mode 100644 elements/core-deps/gcr-3.bst
+ delete mode 100644 elements/core-deps/oo7-daemon.bst
+ delete mode 100644 elements/core-deps/oo7-pam.bst
+ delete mode 100644 elements/core-deps/oo7-portal.bst
+ delete mode 100644 elements/core-deps/oo7.inc
+ create mode 100644 elements/core/gnome-keyring.bst
+ delete mode 100644 elements/gnomeos-deps/oo7-cli.bst
+
+diff --git a/elements/core-deps/gcr-3.bst b/elements/core-deps/gcr-3.bst
+new file mode 100644
+index 000000000..d33a53552
+--- /dev/null
++++ b/elements/core-deps/gcr-3.bst
+@@ -0,0 +1,39 @@
++kind: meson
++
++sources:
++- kind: git_repo
++  url: gnome:gcr.git
++  track: gnome-41
++  ref: 3.41.2-8-g98fb27e1e37507851de8c960f65cbb1ffd191de7
++
++build-depends:
++- (@): include/gcc-for-recc.yml
++- buildsystems/meson.bst
++- sdk/gi-docgen.bst
++- sdk/gobject-introspection.bst
++- sdk/vala.bst
++- freedesktop-sdk.bst:components/systemd.bst
++
++depends:
++- sdk/glib.bst
++- sdk/gtk+-3.bst
++- sdk/libsecret.bst
++- freedesktop-sdk.bst:components/gnupg.bst
++- freedesktop-sdk.bst:components/openssh.bst
++- freedesktop-sdk.bst:components/p11-kit.bst
++- freedesktop-sdk.bst:components/systemd-libs.bst
++- freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
++
++variables:
++  meson-local: >-
++    -Dssh_agent=false
++
++public:
++  bst:
++    split-rules:
++      devel:
++        (>):
++        - '%{libdir}/libgck-1.so'
++        - '%{libdir}/libgcr-3.so'
++        - '%{libdir}/libgcr-base-3.so'
++        - '%{libdir}/libgcr-ui-3.so'
+diff --git a/elements/core-deps/oo7-daemon.bst b/elements/core-deps/oo7-daemon.bst
+deleted file mode 100644
+index 290283d50..000000000
+--- a/elements/core-deps/oo7-daemon.bst
++++ /dev/null
+@@ -1,24 +0,0 @@
+-kind: meson
+-
+-(@): elements/core-deps/oo7.inc
+-
+-build-depends:
+-- (@): include/gcc-for-recc.yml
+-- buildsystems/meson.bst
+-- freedesktop-sdk.bst:components/rust.bst
+-- freedesktop-sdk.bst:components/systemd.bst
+-
+-depends:
+-- freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
+-
+-variables:
+-  command-subdir: server
+-
+-config:
+-  install-commands:
+-    # Not to need user preset for this we just for enable it.
+-    # Also in the future, this should be dbus activated instead.
+-    (>):
+-    - |
+-      install -Dm755 -d '%{install-root}%{indep-libdir}/systemd/user/gnome-session.target.wants'
+-      ln -s ../oo7-daemon.service '%{install-root}%{indep-libdir}/systemd/user/gnome-session.target.wants/'
+diff --git a/elements/core-deps/oo7-pam.bst b/elements/core-deps/oo7-pam.bst
+deleted file mode 100644
+index a8d86bc1b..000000000
+--- a/elements/core-deps/oo7-pam.bst
++++ /dev/null
+@@ -1,15 +0,0 @@
+-kind: meson
+-
+-(@): elements/core-deps/oo7.inc
+-
+-build-depends:
+-- (@): include/gcc-for-recc.yml
+-- buildsystems/meson.bst
+-- freedesktop-sdk.bst:components/rust.bst
+-- freedesktop-sdk.bst:components/systemd.bst
+-
+-depends:
+-- freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
+-
+-variables:
+-  command-subdir: pam
+diff --git a/elements/core-deps/oo7-portal.bst b/elements/core-deps/oo7-portal.bst
+deleted file mode 100644
+index 2023c5383..000000000
+--- a/elements/core-deps/oo7-portal.bst
++++ /dev/null
+@@ -1,15 +0,0 @@
+-kind: meson
+-
+-(@): elements/core-deps/oo7.inc
+-
+-build-depends:
+-- (@): include/gcc-for-recc.yml
+-- buildsystems/meson.bst
+-- freedesktop-sdk.bst:components/rust.bst
+-- freedesktop-sdk.bst:components/systemd.bst
+-
+-depends:
+-- freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
+-
+-variables:
+-  command-subdir: portal
+diff --git a/elements/core-deps/oo7.inc b/elements/core-deps/oo7.inc
+deleted file mode 100644
+index e9049be7b..000000000
+--- a/elements/core-deps/oo7.inc
++++ /dev/null
+@@ -1,867 +0,0 @@
+-sources:
+-- kind: git_repo
+-  url: github:linux-credentials/oo7.git
+-  # Temporary, once bugs are squashed we should switch nightly to
+-  # tags as well
+-  (?):
+-  - channel == "nightly":
+-      track: main
+-  - channel == "stable":
+-      track: "*.*"
+-      exclude:
+-      - '*alpha*'
+-      - '*beta*'
+-      - '*rc*'
+-      - '0.7.3'
+-      - '0.7.2'
+-  ref: 0.7.1-0-g4251a43abce2a0633fa35cdf3cd360af1fa88bc0
+-- kind: cargo2
+-  ref:
+-  - kind: registry
+-    name: aes
+-    version: 0.9.4
+-    sha: fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1
+-  - kind: registry
+-    name: aho-corasick
+-    version: 1.1.5
+-    sha: c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba
+-  - kind: registry
+-    name: anstream
+-    version: 1.0.0
+-    sha: 824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d
+-  - kind: registry
+-    name: anstyle
+-    version: 1.0.14
+-    sha: 940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000
+-  - kind: registry
+-    name: anstyle-parse
+-    version: 1.0.0
+-    sha: 52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e
+-  - kind: registry
+-    name: anstyle-query
+-    version: 1.1.5
+-    sha: 40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc
+-  - kind: registry
+-    name: anstyle-wincon
+-    version: 3.0.11
+-    sha: 291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d
+-  - kind: registry
+-    name: anyhow
+-    version: 1.0.104
+-    sha: 330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470
+-  - kind: registry
+-    name: ashpd
+-    version: 0.14.0
+-    sha: 8ba377f1fb1e3972907220f1f8e7c0a45164580905c981d872c1fb90d921cbcc
+-  - kind: registry
+-    name: async-channel
+-    version: 2.5.0
+-    sha: 924ed96dd52d1b75e9c1a3e6275715fd320f5f9439fb5a4a11fa51f4221158d2
+-  - kind: registry
+-    name: async-fs
+-    version: 2.2.0
+-    sha: 8034a681df4aed8b8edbd7fbe472401ecf009251c8b40556b304567052e294c5
+-  - kind: registry
+-    name: async-io
+-    version: 2.6.0
+-    sha: 456b8a8feb6f42d237746d4b3e9a178494627745c3c56c6ea55d92ba50d026fc
+-  - kind: registry
+-    name: async-lock
+-    version: 3.5.0
+-    sha: 0876700b0d007ad25d5508865a4259c3af9af6d296bf663a0d586d0bc3369f6f
+-  - kind: registry
+-    name: async-task
+-    version: 4.7.1
+-    sha: 8b75356056920673b02621b35afd0f7dda9306d03c79a30f5c56c44cf256e3de
+-  - kind: registry
+-    name: async-trait
+-    version: 0.1.92
+-    sha: 82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667
+-  - kind: registry
+-    name: atomic-waker
+-    version: 1.1.2
+-    sha: 1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0
+-  - kind: registry
+-    name: autocfg
+-    version: 1.5.1
+-    sha: f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53
+-  - kind: registry
+-    name: base64
+-    version: 0.23.1
+-    sha: ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5
+-  - kind: registry
+-    name: bitflags
+-    version: 2.13.2
+-    sha: 3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06
+-  - kind: registry
+-    name: block
+-    version: 0.1.6
+-    sha: 0d8c1fef690941d3e7788d328517591fecc684c084084702d6ff1641e993699a
+-  - kind: registry
+-    name: block-buffer
+-    version: 0.12.1
+-    sha: d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa
+-  - kind: registry
+-    name: block-padding
+-    version: 0.4.2
+-    sha: 710f1dd022ef4e93f8a438b4ba958de7f64308434fa6a87104481645cc30068b
+-  - kind: registry
+-    name: blocking
+-    version: 1.7.0
+-    sha: a70e4329df6cb94385eed412ec92375c3cdd8a6e502493d1229b6414e4036dfa
+-  - kind: registry
+-    name: blowfish
+-    version: 0.10.0
+-    sha: 62ce3946557b35e71d1bbe07ec385073ce9eda05043f95de134eb578fcf1a298
+-  - kind: registry
+-    name: bumpalo
+-    version: 3.20.3
+-    sha: 72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649
+-  - kind: registry
+-    name: byteorder
+-    version: 1.5.0
+-    sha: 1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b
+-  - kind: registry
+-    name: bytes
+-    version: 1.12.1
+-    sha: fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04
+-  - kind: registry
+-    name: cargo-credential
+-    version: 0.4.11
+-    sha: 5de74202293b2bc090da20d0b475aa74821caf0e901f29ba97003353886a5b42
+-  - kind: registry
+-    name: cbc
+-    version: 0.2.1
+-    sha: ce2dc9ee5f88d11e0beb842c88b33c8a5cf0d1329c4b19494af42b07dbfe8896
+-  - kind: registry
+-    name: cc
+-    version: 1.11.1
+-    sha: 4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155
+-  - kind: registry
+-    name: cfg-if
+-    version: 1.0.5
+-    sha: 4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600
+-  - kind: registry
+-    name: cipher
+-    version: 0.5.2
+-    sha: e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c
+-  - kind: registry
+-    name: clap
+-    version: 4.6.7
+-    sha: aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946
+-  - kind: registry
+-    name: clap_builder
+-    version: 4.6.7
+-    sha: ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d
+-  - kind: registry
+-    name: clap_derive
+-    version: 4.6.7
+-    sha: f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0
+-  - kind: registry
+-    name: clap_lex
+-    version: 1.1.1
+-    sha: 1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486
+-  - kind: registry
+-    name: cmov
+-    version: 0.5.4
+-    sha: 0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a
+-  - kind: registry
+-    name: colorchoice
+-    version: 1.0.5
+-    sha: 1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570
+-  - kind: registry
+-    name: concurrent-queue
+-    version: 2.5.0
+-    sha: 4ca0197aee26d1ae37445ee532fefce43251d24cc7c166799f4d46817f1d3973
+-  - kind: registry
+-    name: const-oid
+-    version: 0.10.2
+-    sha: a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c
+-  - kind: registry
+-    name: cpubits
+-    version: 0.1.1
+-    sha: 15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae
+-  - kind: registry
+-    name: cpufeatures
+-    version: 0.3.1
+-    sha: 5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566
+-  - kind: registry
+-    name: crossbeam-utils
+-    version: 0.8.23
+-    sha: a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6
+-  - kind: registry
+-    name: crypto-common
+-    version: 0.2.2
+-    sha: ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453
+-  - kind: registry
+-    name: ctutils
+-    version: 0.4.8
+-    sha: 261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f
+-  - kind: registry
+-    name: deranged
+-    version: 0.5.9
+-    sha: 9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e
+-  - kind: registry
+-    name: digest
+-    version: 0.11.3
+-    sha: f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2
+-  - kind: registry
+-    name: ecb
+-    version: 0.2.1
+-    sha: 26f2a8b3e564eba0877223dc343703ad0385794e882e6d13f3a4dd5c6b1f41ac
+-  - kind: registry
+-    name: endi
+-    version: 1.1.1
+-    sha: 66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099
+-  - kind: registry
+-    name: errno
+-    version: 0.3.14
+-    sha: 39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb
+-  - kind: registry
+-    name: event-listener
+-    version: 5.4.2
+-    sha: 5a23add41df1562121a9393cb065eab5146a1242410f23a644851e90cfd669d2
+-  - kind: registry
+-    name: event-listener-strategy
+-    version: 0.5.4
+-    sha: 8be9f3dfaaffdae2972880079a491a1a8bb7cbed0b8dd7a347f668b4150a3b93
+-  - kind: registry
+-    name: fastrand
+-    version: 2.5.0
+-    sha: da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223
+-  - kind: registry
+-    name: find-msvc-tools
+-    version: 0.1.15
+-    sha: 1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48
+-  - kind: registry
+-    name: foreign-types
+-    version: 0.3.2
+-    sha: f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1
+-  - kind: registry
+-    name: foreign-types-shared
+-    version: 0.1.1
+-    sha: 00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b
+-  - kind: registry
+-    name: formatx
+-    version: 0.4.2
+-    sha: c59d4b42303d6fdd5f2e058d7a420103752ec6c4bf260c08abd86a14ea5223a3
+-  - kind: registry
+-    name: futures-channel
+-    version: 0.3.34
+-    sha: b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4
+-  - kind: registry
+-    name: futures-core
+-    version: 0.3.34
+-    sha: 92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e
+-  - kind: registry
+-    name: futures-io
+-    version: 0.3.34
+-    sha: 53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed
+-  - kind: registry
+-    name: futures-lite
+-    version: 2.6.1
+-    sha: f78e10609fe0e0b3f4157ffab1876319b5b0db102a2c60dc4626306dc46b44ad
+-  - kind: registry
+-    name: futures-macro
+-    version: 0.3.34
+-    sha: 9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44
+-  - kind: registry
+-    name: futures-task
+-    version: 0.3.34
+-    sha: cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd
+-  - kind: registry
+-    name: futures-util
+-    version: 0.3.34
+-    sha: 0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc
+-  - kind: registry
+-    name: getrandom
+-    version: 0.3.4
+-    sha: 899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd
+-  - kind: registry
+-    name: getrandom
+-    version: 0.4.3
+-    sha: 300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099
+-  - kind: registry
+-    name: gettext-rs
+-    version: 0.8.0
+-    sha: 9df5e3fa8c077b15fdfa8ce130e2bc73d663b8aaa6d51b71421b8659980b1d80
+-  - kind: registry
+-    name: gettext-sys
+-    version: 0.27.0
+-    sha: 4caa7e4460b196107cc1bb2629488e8b6dbb7f34f6683ea6753c4ac22f590785
+-  - kind: registry
+-    name: heck
+-    version: 0.5.0
+-    sha: 2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea
+-  - kind: registry
+-    name: hermit-abi
+-    version: 0.5.3
+-    sha: e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284
+-  - kind: registry
+-    name: hex
+-    version: 0.4.3
+-    sha: 7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70
+-  - kind: registry
+-    name: hkdf
+-    version: 0.13.0
+-    sha: 4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018
+-  - kind: registry
+-    name: hmac
+-    version: 0.13.0
+-    sha: 6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f
+-  - kind: registry
+-    name: hybrid-array
+-    version: 0.4.15
+-    sha: 27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17
+-  - kind: registry
+-    name: inout
+-    version: 0.2.6
+-    sha: 3a580c13f0ffc335ef42dd3f6b1a41b726051c5e1656d9a3aa6fddb3c5dfbbf9
+-  - kind: registry
+-    name: is_terminal_polyfill
+-    version: 1.70.2
+-    sha: a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695
+-  - kind: registry
+-    name: itoa
+-    version: 1.0.19
+-    sha: 3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4
+-  - kind: registry
+-    name: js-sys
+-    version: 0.3.107
+-    sha: 8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a
+-  - kind: registry
+-    name: lazy_static
+-    version: 1.5.1
+-    sha: 20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb
+-  - kind: registry
+-    name: libc
+-    version: 0.2.191
+-    sha: 65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a
+-  - kind: registry
+-    name: libm
+-    version: 0.2.16
+-    sha: b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981
+-  - kind: registry
+-    name: linux-raw-sys
+-    version: 0.12.1
+-    sha: 32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53
+-  - kind: registry
+-    name: locale_config
+-    version: 0.3.0
+-    sha: 08d2c35b16f4483f6c26f0e4e9550717a2f6575bcd6f12a53ff0c490a94a6934
+-  - kind: registry
+-    name: lock_api
+-    version: 0.4.14
+-    sha: 224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965
+-  - kind: registry
+-    name: log
+-    version: 0.4.35
+-    sha: 5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c
+-  - kind: registry
+-    name: malloc_buf
+-    version: 0.0.6
+-    sha: 62bb907fe88d54d8d9ce32a3cceab4218ed2f6b7d35617cafe9adf84e43919cb
+-  - kind: registry
+-    name: matchers
+-    version: 0.2.0
+-    sha: d1525a2a28c7f4fa0fc98bb91ae755d1e2d1505079e05539e35bc876b5d65ae9
+-  - kind: registry
+-    name: md-5
+-    version: 0.11.0
+-    sha: 69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98
+-  - kind: registry
+-    name: memchr
+-    version: 2.8.3
+-    sha: cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98
+-  - kind: registry
+-    name: memoffset
+-    version: 0.9.1
+-    sha: 488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a
+-  - kind: registry
+-    name: mio
+-    version: 1.2.4
+-    sha: 1788edb87fdc09c7e26304471e2f5be8cdefb1b6930d6e3985fc02ff53bf86ee
+-  - kind: registry
+-    name: nu-ansi-term
+-    version: 0.50.3
+-    sha: 7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5
+-  - kind: registry
+-    name: num
+-    version: 0.4.3
+-    sha: 35bd024e8b2ff75562e5f34e7f4905839deb4b22955ef5e73d2fea1b9813cb23
+-  - kind: registry
+-    name: num-bigint
+-    version: 0.4.8
+-    sha: c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367
+-  - kind: registry
+-    name: num-bigint-dig
+-    version: 0.9.1
+-    sha: a7f9a86e097b0d187ad0e65667c2f58b9254671e86e7dbb78036b16692eae099
+-  - kind: registry
+-    name: num-complex
+-    version: 0.4.6
+-    sha: 73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495
+-  - kind: registry
+-    name: num-conv
+-    version: 0.2.2
+-    sha: 521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441
+-  - kind: registry
+-    name: num-integer
+-    version: 0.1.47
+-    sha: 7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b
+-  - kind: registry
+-    name: num-iter
+-    version: 0.1.46
+-    sha: c92800bd69a1eac91786bcfe9da64a897eb72911b8dc3095decbd07429e8048b
+-  - kind: registry
+-    name: num-rational
+-    version: 0.4.2
+-    sha: f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824
+-  - kind: registry
+-    name: num-traits
+-    version: 0.2.19
+-    sha: 071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841
+-  - kind: registry
+-    name: num_threads
+-    version: 0.1.8
+-    sha: cabcc654086861f9e1bc5115258de62ef92c79b20f4615a1b0cc57c4e82027d4
+-  - kind: registry
+-    name: objc
+-    version: 0.2.7
+-    sha: 915b1b472bc21c53464d6c8461c9d3af805ba1ef837e1cac254428f4a77177b1
+-  - kind: registry
+-    name: objc-foundation
+-    version: 0.1.1
+-    sha: 1add1b659e36c9607c7aab864a76c7a4c2760cd0cd2e120f3fb8b952c7e22bf9
+-  - kind: registry
+-    name: objc_id
+-    version: 0.1.1
+-    sha: c92d4ddb4bd7b50d730c215ff871754d0da6b2178849f8a2a2ab69712d0c073b
+-  - kind: registry
+-    name: once_cell
+-    version: 1.21.4
+-    sha: 9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50
+-  - kind: registry
+-    name: once_cell_polyfill
+-    version: 1.70.2
+-    sha: 384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe
+-  - kind: registry
+-    name: openssl
+-    version: 0.10.82
+-    sha: 4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2
+-  - kind: registry
+-    name: openssl-macros
+-    version: 0.1.1
+-    sha: a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c
+-  - kind: registry
+-    name: openssl-sys
+-    version: 0.9.118
+-    sha: 19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae
+-  - kind: registry
+-    name: ordered-stream
+-    version: 0.2.0
+-    sha: 9aa2b01e1d916879f73a53d01d1d6cee68adbb31d6d9177a8cfce093cced1d50
+-  - kind: registry
+-    name: parking
+-    version: 2.2.1
+-    sha: f38d5652c16fde515bb1ecef450ab0f6a219d619a7274976324d5e377f7dceba
+-  - kind: registry
+-    name: parking_lot
+-    version: 0.12.5
+-    sha: 93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a
+-  - kind: registry
+-    name: parking_lot_core
+-    version: 0.9.12
+-    sha: 2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1
+-  - kind: registry
+-    name: pbkdf2
+-    version: 0.13.0
+-    sha: 112d82ceb8c5bf524d9af484d4e4970c9fd5a0cc15ba14ad93dccd28873b0629
+-  - kind: registry
+-    name: pin-project-lite
+-    version: 0.2.17
+-    sha: a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd
+-  - kind: registry
+-    name: piper
+-    version: 0.2.5
+-    sha: c835479a4443ded371d6c535cbfd8d31ad92c5d23ae9770a61bc155e4992a3c1
+-  - kind: registry
+-    name: pkg-config
+-    version: 0.3.34
+-    sha: f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548
+-  - kind: registry
+-    name: polling
+-    version: 3.11.0
+-    sha: 5d0e4f59085d47d8241c88ead0f274e8a0cb551f3625263c05eb8dd897c34218
+-  - kind: registry
+-    name: portable-atomic
+-    version: 1.15.0
+-    sha: 05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85
+-  - kind: registry
+-    name: powerfmt
+-    version: 0.2.1
+-    sha: 4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958
+-  - kind: registry
+-    name: ppv-lite86
+-    version: 0.2.21
+-    sha: 85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9
+-  - kind: registry
+-    name: proc-macro2
+-    version: 1.0.107
+-    sha: 985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9
+-  - kind: registry
+-    name: pyo3
+-    version: 0.30.1
+-    sha: 229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4
+-  - kind: registry
+-    name: pyo3-async-runtimes
+-    version: 0.30.0
+-    sha: b877331c7817ccb6379e9d19a06993160141f1d0a386e55276128717df85e3fc
+-  - kind: registry
+-    name: pyo3-build-config
+-    version: 0.30.1
+-    sha: 70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700
+-  - kind: registry
+-    name: pyo3-ffi
+-    version: 0.30.1
+-    sha: 5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4
+-  - kind: registry
+-    name: pyo3-macros
+-    version: 0.30.1
+-    sha: c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60
+-  - kind: registry
+-    name: pyo3-macros-backend
+-    version: 0.30.1
+-    sha: 38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b
+-  - kind: registry
+-    name: quote
+-    version: 1.0.47
+-    sha: 1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001
+-  - kind: registry
+-    name: r-efi
+-    version: 5.3.0
+-    sha: 69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f
+-  - kind: registry
+-    name: r-efi
+-    version: 6.0.0
+-    sha: f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf
+-  - kind: registry
+-    name: rand
+-    version: 0.9.5
+-    sha: b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41
+-  - kind: registry
+-    name: rand_chacha
+-    version: 0.9.0
+-    sha: d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb
+-  - kind: registry
+-    name: rand_core
+-    version: 0.9.5
+-    sha: 76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c
+-  - kind: registry
+-    name: redox_syscall
+-    version: 0.5.18
+-    sha: ed2bf2547551a7053d6fdfafda3f938979645c44812fbfcda098faae3f1a362d
+-  - kind: registry
+-    name: regex
+-    version: 1.13.1
+-    sha: f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d
+-  - kind: registry
+-    name: regex-automata
+-    version: 0.4.18
+-    sha: ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2
+-  - kind: registry
+-    name: regex-syntax
+-    version: 0.8.11
+-    sha: d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4
+-  - kind: registry
+-    name: rpassword
+-    version: 7.5.4
+-    sha: 2da316a15f47e3d053de9cb2c439650bd8fa4aaeb9365f2e5f27f492ff73c196
+-  - kind: registry
+-    name: rtoolbox
+-    version: 0.0.6
+-    sha: 9a1efe12a1469752d0e6ff5ebec0b6ef4924cc5c4c71046b0ec730040535819d
+-  - kind: registry
+-    name: rustix
+-    version: 1.1.6
+-    sha: e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa
+-  - kind: registry
+-    name: rustversion
+-    version: 1.0.23
+-    sha: cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f
+-  - kind: registry
+-    name: scopeguard
+-    version: 1.2.0
+-    sha: 94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49
+-  - kind: registry
+-    name: serde
+-    version: 1.0.229
+-    sha: 4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba
+-  - kind: registry
+-    name: serde_bytes
+-    version: 0.11.19
+-    sha: a5d440709e79d88e51ac01c4b72fc6cb7314017bb7da9eeff678aa94c10e3ea8
+-  - kind: registry
+-    name: serde_core
+-    version: 1.0.229
+-    sha: 67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48
+-  - kind: registry
+-    name: serde_derive
+-    version: 1.0.229
+-    sha: e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348
+-  - kind: registry
+-    name: serde_json
+-    version: 1.0.154
+-    sha: e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6
+-  - kind: registry
+-    name: serde_repr
+-    version: 0.1.21
+-    sha: 8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906
+-  - kind: registry
+-    name: sha1
+-    version: 0.11.0
+-    sha: aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214
+-  - kind: registry
+-    name: sha2
+-    version: 0.11.1
+-    sha: 47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19
+-  - kind: registry
+-    name: sharded-slab
+-    version: 0.1.7
+-    sha: f40ca3c46823713e0d4209592e8d6e826aa57e928f09752619fc696c499637f6
+-  - kind: registry
+-    name: shlex
+-    version: 2.0.1
+-    sha: f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba
+-  - kind: registry
+-    name: signal-hook-registry
+-    version: 1.4.8
+-    sha: c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b
+-  - kind: registry
+-    name: slab
+-    version: 0.4.12
+-    sha: 0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5
+-  - kind: registry
+-    name: smallvec
+-    version: 1.16.5
+-    sha: 149309498a5f7334b12ddae0cad8aba81ce785fe91755068867e017cf98fee46
+-  - kind: registry
+-    name: socket2
+-    version: 0.6.5
+-    sha: c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4
+-  - kind: registry
+-    name: strsim
+-    version: 0.11.1
+-    sha: 7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f
+-  - kind: registry
+-    name: subtle
+-    version: 2.6.1
+-    sha: 13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292
+-  - kind: registry
+-    name: syn
+-    version: 2.0.119
+-    sha: 872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297
+-  - kind: registry
+-    name: syn
+-    version: 3.0.10
+-    sha: 4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79
+-  - kind: registry
+-    name: target-lexicon
+-    version: 0.13.5
+-    sha: adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca
+-  - kind: registry
+-    name: temp-dir
+-    version: 0.1.16
+-    sha: 83176759e9416cf81ee66cb6508dbfe9c96f20b8b56265a39917551c23c70964
+-  - kind: registry
+-    name: tempfile
+-    version: 3.27.0
+-    sha: 32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd
+-  - kind: registry
+-    name: thiserror
+-    version: 2.0.21
+-    sha: 09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e
+-  - kind: registry
+-    name: thiserror-impl
+-    version: 2.0.21
+-    sha: fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524
+-  - kind: registry
+-    name: thread_local
+-    version: 1.1.10
+-    sha: 1ad99c4c6d32803332c548b1af0540b357b3f5fc0be8f6c6bfe8b2e6ae784070
+-  - kind: registry
+-    name: time
+-    version: 0.3.55
+-    sha: cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134
+-  - kind: registry
+-    name: time-core
+-    version: 0.1.9
+-    sha: 9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109
+-  - kind: registry
+-    name: time-macros
+-    version: 0.2.32
+-    sha: 7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85
+-  - kind: registry
+-    name: tokio
+-    version: 1.54.1
+-    sha: b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3
+-  - kind: registry
+-    name: tokio-macros
+-    version: 2.7.2
+-    sha: 78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e
+-  - kind: registry
+-    name: tokio-stream
+-    version: 0.1.19
+-    sha: a3d06f0b082ba57c26b79407372e57cf2a1e28124f78e9479fe80322cf53420b
+-  - kind: registry
+-    name: tracing
+-    version: 0.1.44
+-    sha: 63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100
+-  - kind: registry
+-    name: tracing-attributes
+-    version: 0.1.31
+-    sha: 7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da
+-  - kind: registry
+-    name: tracing-core
+-    version: 0.1.36
+-    sha: db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a
+-  - kind: registry
+-    name: tracing-journald
+-    version: 0.3.2
+-    sha: 2d3a81ed245bfb62592b1e2bc153e77656d94ee6a0497683a65a12ccaf2438d0
+-  - kind: registry
+-    name: tracing-log
+-    version: 0.2.0
+-    sha: ee855f1f400bd0e5c02d150ae5de3840039a3f54b025156404e34c23c03f47c3
+-  - kind: registry
+-    name: tracing-subscriber
+-    version: 0.3.23
+-    sha: cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319
+-  - kind: registry
+-    name: typenum
+-    version: 1.20.1
+-    sha: b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20
+-  - kind: registry
+-    name: uds_windows
+-    version: 1.2.1
+-    sha: f2f6fb2847f6742cd76af783a2a2c49e9375d0a111c7bef6f71cd9e738c72d6e
+-  - kind: registry
+-    name: unicode-ident
+-    version: 1.0.27
+-    sha: a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563
+-  - kind: registry
+-    name: utf8parse
+-    version: 0.2.2
+-    sha: 06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821
+-  - kind: registry
+-    name: uuid
+-    version: 1.29.2
+-    sha: bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c
+-  - kind: registry
+-    name: valuable
+-    version: 0.1.1
+-    sha: ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65
+-  - kind: registry
+-    name: vcpkg
+-    version: 0.2.15
+-    sha: accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426
+-  - kind: registry
+-    name: wasi
+-    version: 0.11.1+wasi-snapshot-preview1
+-    sha: ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b
+-  - kind: registry
+-    name: wasip2
+-    version: 1.0.4+wasi-0.2.12
+-    sha: b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487
+-  - kind: registry
+-    name: wasm-bindgen
+-    version: 0.2.130
+-    sha: a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c
+-  - kind: registry
+-    name: wasm-bindgen-macro
+-    version: 0.2.130
+-    sha: 6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9
+-  - kind: registry
+-    name: wasm-bindgen-macro-support
+-    version: 0.2.130
+-    sha: 2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a
+-  - kind: registry
+-    name: wasm-bindgen-shared
+-    version: 0.2.130
+-    sha: 3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e
+-  - kind: registry
+-    name: winapi
+-    version: 0.3.9
+-    sha: 5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419
+-  - kind: registry
+-    name: winapi-i686-pc-windows-gnu
+-    version: 0.4.0
+-    sha: ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6
+-  - kind: registry
+-    name: winapi-x86_64-pc-windows-gnu
+-    version: 0.4.0
+-    sha: 712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f
+-  - kind: registry
+-    name: windows-link
+-    version: 0.2.1
+-    sha: f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5
+-  - kind: registry
+-    name: windows-sys
+-    version: 0.61.2
+-    sha: ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc
+-  - kind: registry
+-    name: winnow
+-    version: 1.0.5
+-    sha: 8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef
+-  - kind: registry
+-    name: wit-bindgen
+-    version: 0.57.1
+-    sha: 1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e
+-  - kind: registry
+-    name: zbus
+-    version: 6.2.1
+-    sha: 0ddb2961d9587ef9f24ad14cde1c3bc4c5edc9f1525932a8cffdd5bd98886eb9
+-  - kind: registry
+-    name: zbus_macros
+-    version: 6.2.1
+-    sha: 083b38add47c340fc12ec560124fb1d9c23acb584f7021099f85ec6587a03c54
+-  - kind: registry
+-    name: zbus_utils
+-    version: 6.1.0
+-    sha: af55e52da295311b368c45bcae221f020e28e97a2420360170ce389218e76ec7
+-  - kind: registry
+-    name: zcheapstr
+-    version: 1.2.0
+-    sha: 939f186d9ecebe044315a5cb6d6f78568bbc21152adc954d5a0c2f58bdbc9920
+-  - kind: registry
+-    name: zerocopy
+-    version: 0.8.63
+-    sha: e5fe1f8f1b06191a00962174c61aa5005e0bb391a6d80d07e24d115c01a92ed8
+-  - kind: registry
+-    name: zerocopy-derive
+-    version: 0.8.63
+-    sha: 863ad3ac83293fb4d740aedbfdc9240dd8d1a50c1099acd76ce80ce7c7230c7f
+-  - kind: registry
+-    name: zeroize
+-    version: 1.9.1
+-    sha: e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879
+-  - kind: registry
+-    name: zeroize_derive
+-    version: 1.5.0
+-    sha: 3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328
+-  - kind: registry
+-    name: zgvariant
+-    version: 2.0.0
+-    sha: 5576e785f58266b3c26ef3b35d5914991981226733376d8ce34d185c0fccb240
+-  - kind: registry
+-    name: zgvariant_derive
+-    version: 2.0.0
+-    sha: bd6ca94bb7097734710aa30f08cc9979045b220e743ca3a5d6cda1bed58396e9
+-  - kind: registry
+-    name: zmij
+-    version: 1.0.23
+-    sha: 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b
+-  - kind: registry
+-    name: zruntime
+-    version: 0.2.2
+-    sha: 23ef5ed7d628cdf0af82f93dfe03330a8e37383bf7422a1d3d6eb72326680be5
+diff --git a/elements/core/gnome-initial-setup.bst b/elements/core/gnome-initial-setup.bst
+index 35b535a78..5c1efbbaa 100644
+--- a/elements/core/gnome-initial-setup.bst
++++ b/elements/core/gnome-initial-setup.bst
+@@ -20,6 +20,7 @@ depends:
+ - core-deps/upower.bst
+ - core/gdm.bst
+ - core/gnome-desktop.bst
++- core/gnome-keyring.bst
+ - sdk/adwaita-icon-theme.bst
+ - sdk/glib.bst
+ - sdk/gtk.bst
+diff --git a/elements/core/gnome-keyring.bst b/elements/core/gnome-keyring.bst
+new file mode 100644
+index 000000000..044496d4f
+--- /dev/null
++++ b/elements/core/gnome-keyring.bst
+@@ -0,0 +1,26 @@
++kind: meson
++
++sources:
++- kind: git_repo
++  url: gnome:gnome-keyring.git
++  track: '*.*'
++  exclude:
++  - '*beta'
++  - '*alpha'
++  ref: 51.1-0-g59efa448c41173d4f8a94bc3df705e692a88905c
++
++build-depends:
++- (@): include/gcc-for-recc.yml
++- buildsystems/meson.bst
++- freedesktop-sdk.bst:components/docbook-xsl.bst
++- freedesktop-sdk.bst:components/libxslt.bst
++- freedesktop-sdk.bst:components/openssh.bst
++- freedesktop-sdk.bst:components/systemd.bst
++
++depends:
++- core-deps/gcr-3.bst
++- sdk/glib.bst
++- freedesktop-sdk.bst:components/libgcrypt.bst
++- freedesktop-sdk.bst:components/linux-pam.bst
++- freedesktop-sdk.bst:components/systemd-libs.bst
++- freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
+diff --git a/elements/core/meta-gnome-core-os-services.bst b/elements/core/meta-gnome-core-os-services.bst
+index d04985099..760eb19fb 100644
+--- a/elements/core/meta-gnome-core-os-services.bst
++++ b/elements/core/meta-gnome-core-os-services.bst
+@@ -5,9 +5,6 @@
+ kind: stack
+ depends:
+ - core-deps/NetworkManager.bst
+-- core-deps/oo7-daemon.bst
+-- core-deps/oo7-pam.bst
+-- core-deps/oo7-portal.bst
+ - core-deps/upower.bst
+ - core/gst-thumbnailers.bst
+ - freedesktop-sdk-extra.bst:components/accountsservice.bst
+diff --git a/elements/core/meta-gnome-core-shell.bst b/elements/core/meta-gnome-core-shell.bst
+index 54d58a5d4..04a5cd226 100644
+--- a/elements/core/meta-gnome-core-shell.bst
++++ b/elements/core/meta-gnome-core-shell.bst
+@@ -11,6 +11,7 @@ depends:
+ - core/gnome-control-center.bst
+ - core/gnome-desktop.bst
+ - core/gnome-initial-setup.bst
++- core/gnome-keyring.bst
+ - core/gnome-menus.bst
+ - core/gnome-remote-desktop.bst
+ - core/gnome-session.bst
+diff --git a/elements/gnomeos-deps/deps.bst b/elements/gnomeos-deps/deps.bst
+index 93965d935..11bcdb2e8 100644
+--- a/elements/gnomeos-deps/deps.bst
++++ b/elements/gnomeos-deps/deps.bst
+@@ -115,8 +115,6 @@ depends:
+ 
+ - gnomeos-deps/kmscon.bst
+ 
+-- gnomeos-deps/oo7-cli.bst
+-
+ (?):
+ - arch == "x86_64":
+     depends:
+diff --git a/elements/gnomeos-deps/oo7-cli.bst b/elements/gnomeos-deps/oo7-cli.bst
+deleted file mode 100644
+index c587dd175..000000000
+--- a/elements/gnomeos-deps/oo7-cli.bst
++++ /dev/null
+@@ -1,15 +0,0 @@
+-kind: cargo
+-
+-(@): elements/core-deps/oo7.inc
+-
+-build-depends:
+-- freedesktop-sdk.bst:components/rust.bst
+-- freedesktop-sdk.bst:components/gcc.bst
+-- freedesktop-sdk.bst:components/stripper.bst
+-- freedesktop-sdk.bst:public-stacks/runtime-gnu.bst
+-
+-depends:
+-- freedesktop-sdk.bst:public-stacks/runtime-minimal.bst
+-
+-variables:
+-  command-subdir: cli
+diff --git a/files/gdm/gdm-autologin.pam b/files/gdm/gdm-autologin.pam
+index 1478a194f..939dc8cec 100644
+--- a/files/gdm/gdm-autologin.pam
++++ b/files/gdm/gdm-autologin.pam
+@@ -1,6 +1,6 @@
+ #%PAM-1.0
+ auth       [success=ok default=1] pam_gdm.so
+--auth      optional    pam_oo7.so
++-auth      optional    pam_gnome_keyring.so
+ auth       sufficient  pam_permit.so
+ account    required    pam_nologin.so
+ account    include     system-auth
+@@ -9,5 +9,5 @@ session    required    pam_loginuid.so
+ session    optional    pam_keyinit.so force revoke
+ session    required    pam_namespace.so
+ session    include     system-auth
+-session    optional    pam_oo7.so auto_start
++session    optional    pam_gnome_keyring.so auto_start
+ session    include     postlogin
+diff --git a/files/gdm/gdm-password.pam b/files/gdm/gdm-password.pam
+index 19d413e76..f74c29a08 100644
+--- a/files/gdm/gdm-password.pam
++++ b/files/gdm/gdm-password.pam
+@@ -1,16 +1,16 @@
+ auth        substack      password-auth
+-auth        optional      pam_oo7.so
++auth        optional      pam_gnome_keyring.so
+ auth        include       postlogin
+ 
+ account     required      pam_nologin.so
+ account     include       password-auth
+ 
+ password    substack       password-auth
+--password   optional       pam_oo7.so use_authtok
++-password   optional       pam_gnome_keyring.so use_authtok
+ 
+ session     required      pam_loginuid.so
+ session     optional      pam_keyinit.so force revoke
+ session     required      pam_namespace.so
+ session     include       password-auth
+-session     optional      pam_oo7.so auto_start
++session     optional      pam_gnome_keyring.so auto_start
+ session     include       postlogin
+diff --git a/files/gdm/gdm-pin.pam b/files/gdm/gdm-pin.pam
+index d8edca495..bdd52a0a1 100644
+--- a/files/gdm/gdm-pin.pam
++++ b/files/gdm/gdm-pin.pam
+@@ -1,6 +1,6 @@
+ auth        requisite     pam_pin.so
+ auth        substack      password-auth
+-auth        optional      pam_oo7.so
++auth        optional      pam_gnome_keyring.so
+ auth        include       postlogin
+ 
+ account     required      pam_nologin.so
+@@ -13,5 +13,5 @@ session     required      pam_loginuid.so
+ session     optional      pam_keyinit.so force revoke
+ session     required      pam_namespace.so
+ session     include       password-auth
+-session     optional      pam_oo7.so auto_start
++session     optional      pam_gnome_keyring.so auto_start
+ session     include       postlogin
+-- 
+2.56.1
+
