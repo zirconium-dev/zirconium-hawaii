@@ -206,7 +206,7 @@ depends:
 - deps/dux-qt-runtime.bst
 
 variables:
-  make-args: build GOFLAGS="${GOFLAGS}" BUILD_TIME=2011-11-10_15:00:00
+  make-args: build GOFLAGS="${GOFLAGS}" BUILD_TIME=2011-11-10_15:00:00 QTRUNTIME=0
 
 config:
   build-commands:
