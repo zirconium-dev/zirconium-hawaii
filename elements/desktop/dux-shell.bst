@@ -8,11 +8,11 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: master
-  ref: v2.1.0-584-g0d11bd84efe9b0126f121399ca5603c7a2e62612
+  ref: v2.1.0-635-gf8f5dfb010fcd86b47072d8756fd9649d3c1e14f
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: 416b0054e35e1ac8c5d3b0727c9623ef1f6126cc
+  ref: 91da78d41a3177fd2eb2366a27c8ddcb9fe1e130
 - kind: go_mod_vendor
   directory: core
   ref:
@@ -86,14 +86,14 @@ sources:
     version: v2.9.1
     sha256sum: a2d0cc692915eb3a0558fe4afae2596d8d86497ad95d59f589f4d57306dbb76d
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261213142010-6fcd73cb85d6
-    sha256sum: 5ef9dd75633aba2cfb7425155438be36f78a0c36c4eeebd99b958668c3e7bb3d
+    version: v1.6.3-0.20261216154352-fb41940152d7
+    sha256sum: 330aa1451dd300fc4e4a990d2bb2e12c6b1bf1f51f78070285427f5ed7b8fef8
   - module: github.com/duxlabs-dev/dux-gop
-    version: v1.6.3-0.20261213141945-0918ec00593e
-    sha256sum: 85452a1b816d4eafe55047f4e6ea9a179fdf77678e91d9e57df06d0c84fd1a13
+    version: v1.6.3-0.20261215172029-fc878a9776de
+    sha256sum: ca55ca1a88fef3ac1d986bd3b4c161f8a66df783448808f44034b19446832dde
   - module: github.com/duxlabs-dev/dux-icons
-    version: v0.4.0
-    sha256sum: 3ff5cb2bdcc5384b022f24a065882bcc40677ce5d43290e31ed0aa7368649f6a
+    version: v0.4.2-0.20261216031701-a44faa3dfaa1
+    sha256sum: 2b7edcf8f32fdadb0ffe14b6181ce6a6b3667d188d8601ac64fe0d1ae6693909
   - module: github.com/ebitengine/purego
     version: v0.11.3
     sha256sum: 794b433246c662b29a0b48f2f07b1814bfe15ca61744de88f05d18d7795f77c2

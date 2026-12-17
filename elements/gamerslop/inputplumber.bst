@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:ShadowBlip/InputPlumber.git
   track: v*
-  ref: v0.86.0-0-g400d42c39fef529f5608fc16525f17314f74429d
+  ref: v0.86.1-0-g0b3e1f263918e69899469c9720dc230dc3d9dca6
 - kind: cargo2
   ref:
   - kind: registry
