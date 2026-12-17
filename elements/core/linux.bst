@@ -8,12 +8,12 @@ sources:
   track: v7.3.*
   exclude:
   - '*-rc*'
-  ref: v7.3.8-0-g5c986616994475d0e5f56f22dfddd2fadcd2c07b
+  ref: v7.3.9-0-gd88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5
 - kind: patch_queue
   path: patches/linux/fdsdk
 - kind: remote_patch
   url: github_files:OpenGamingCollective/linux/releases/download/v%{ogc-patchset-version}/monolithic.patch
-  ref: 5d9dc028b5eda88429c6e2e70795dc7ac909997975fdf17408284b2c1bfba185
+  ref: d6263985318233a4ba707adf5735c6e639d3143a71b92a206cd901c07bde183a
 - kind: local
   path: files/linux/config-utils.sh
 - kind: local
@@ -41,7 +41,7 @@ build-depends:
 #   strict: true
 
 variables:
-  ogc-patchset-version: 7.3.8-ogc2
+  ogc-patchset-version: 7.3.9-ogc1
   extra-version: '-ogc.zirc-edge'
   bootdir: /boot
   kernel_arch: '%{arch}'
