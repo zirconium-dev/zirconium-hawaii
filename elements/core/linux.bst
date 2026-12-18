@@ -8,7 +8,7 @@ sources:
   track: "v*-ogc*"
   exclude:
   - '*-rc*'
-  ref: v7.3.8-ogc4-0-g5b69c3c42c6cecc17333bb0dba31415a24838c3b
+  ref: v7.3.9-ogc2-0-g108021c9c8854664cea8dc7617c4f23dedcc39b3
 - kind: patch_queue
   path: patches/linux/fdsdk
 - kind: git_repo
@@ -17,16 +17,16 @@ sources:
   track: "v*-ogc*"
   exclude:
   - "*-rc*"
-  ref: v7.3.8-ogc4-0-g53cfe7da9f441d9c19111296b7e801ed81687827
+  ref: v7.3.9-ogc2-0-g01876028772b437bd4fc70b2714cb16c247d3a4b
   # FIXME: eventually use FDSDK's config + our own instead of pulling Fedora's config
 - kind: remote
   (?):
   - arch == "aarch64":
       url: kojipkgs-fedora:packages/kernel/%{fedora-version}/%{fedora-pkgrelease}/aarch64/kernel-core-%{fedora-version}-%{fedora-pkgrelease}.aarch64.rpm
-      ref: a02e54e77ca8bfdd44a171c9106774238dacb7d912ee36599e54d55e10780931
+      ref: c1e8c54ffed69bf2d7c90f9554e21f71a6a73ca34501c67165f04e4019fb6dbd
   - arch == "x86_64":
       url: kojipkgs-fedora:packages/kernel/%{fedora-version}/%{fedora-pkgrelease}/x86_64/kernel-core-%{fedora-version}-%{fedora-pkgrelease}.x86_64.rpm
-      ref: e60025d611b6ad3b2cbca425e06a8f6fa0fd99f0f78925239b1bf74ae646c0cc
+      ref: 01fcd2c623787eefe1f7c66869216397bd281341b6997c3f56e6ff5b7a845752
   filename: fedora-kernel.rpm
 - kind: local
   path: files/linux/config-utils.sh
@@ -72,7 +72,7 @@ variables:
       kernel_arch: loongarch
   # manually update this track to the version of the linux kernel that we're using
   # this determines what config is pulled from Fedora
-  fedora-version: 7.3.8
+  fedora-version: 7.3.9
   fedora-pkgrelease: 300.fc45
 
 environment:
