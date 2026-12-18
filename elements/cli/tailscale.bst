@@ -6,7 +6,7 @@ sources:
   track: v*
   exclude:
   - "*-pre"
-  ref: v1.106.5-0-g9427c4b5d01e9f0374794cfa58dd3afd987f617a
+  ref: v1.106.7-0-gd2641f8fb86254fe12d145ff57e6846603ef0257
 - kind: go_mod_vendor
   ref:
   - module: 4d63.com/gocheckcompilerdirectives
@@ -424,8 +424,8 @@ sources:
     version: v0.14.4
     sha256sum: fe5b302fae4ad38d6cf7547e231d8cc4f9f254db112eb1eb069347ffbf69d597
   - module: github.com/creack/pty
-    version: v1.1.24
-    sha256sum: 754e25253e76a5583b80d57d3add3afe68fc4d9f2a490968a9d1eda8c8fd8815
+    version: v1.1.25-0.20260601142114-9246436fffe8
+    sha256sum: 7e0c6772ba6d48cf5ba971807dbf1795de8c92bc0d03bd2612b527331d83fccc
   - module: github.com/curioswitch/go-reassign
     version: v0.3.0
     sha256sum: b933160fb022da09a8134c4e8bee7d616bceee7aa161f011eaabd9f2c264b735

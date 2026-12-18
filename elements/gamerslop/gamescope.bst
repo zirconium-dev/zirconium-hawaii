@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:OpenGamingCollective/gamescope.git
   track: '*.*.*-ogc*'
-  ref: 3.17.0-ogc1-0-g4246b87f49d6116d5f863131dcc401fc52840644
+  ref: 3.17.2-ogc1-0-gf981a8ce6a7bedc9b3a5a92df6259e33ebdcaefd
 # meson subprojects
 - kind: meson_wrap_git
   name: glm
@@ -21,8 +21,8 @@ sources:
   ref: d783533489e1f75d6886c2ab5c5960090ef268f8
 - kind: git_module
   path: subprojects/libliftoff
-  url: freedesktop:emersion/libliftoff.git
-  ref: 8b08dc1c14fd019cc90ddabe34ad16596b0691f4
+  url: freedesktop:matte-schwartz/libliftoff.git
+  ref: 47b903e6a0c018852ff327ececba2e9ad8c62c37
 - kind: git_module
   path: subprojects/vkroots
   url: github:Joshua-Ashton/vkroots
