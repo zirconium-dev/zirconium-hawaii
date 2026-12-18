@@ -2,9 +2,9 @@ kind: cmake
 
 sources:
 - kind: git_repo
-  url: outfoxxed:quickshell/quickshell
-  track: v*
-  ref: v0.3.2-0-g4f508be500dea6e5732cc3d50382a0048b17e7b1
+  url: github:duxlabs-dev/dux-qt-runtime.git
+  track: 'v*.*.*'
+  ref: v0.4.86-0-g113cb718646bd6d13b48f8089b5111649a58b37c
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-cmake.bst
@@ -21,7 +21,6 @@ depends:
 - freedesktop-sdk.bst:components/pipewire.bst
 - freedesktop-sdk.bst:components/polkit.bst
 - deps/cpptrace.bst
-- deps/jemalloc.bst
 - deps/qt6-qtwayland.bst
 
 variables:
@@ -30,4 +29,3 @@ variables:
     -DDISTRIBUTOR='Zirconium'
     -DDISTRIBUTOR_DEBUGINFO_AVAILABLE=YES
     -DCRASH_HANDLER=ON
-    -DINSTALL_QML_PREFIX=%{lib}/qt6/qml

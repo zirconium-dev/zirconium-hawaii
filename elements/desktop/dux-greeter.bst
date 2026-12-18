@@ -8,11 +8,11 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-greeter.git
   track: 'v*.*.*'
-  ref: v2.1.2-0-gc1e6a0352d56a4ef169edffedf04361d0b9d0550
+  ref: v2.2.0-0-g63c93bb9148534ec6d99738374c5fad318ecaca9
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: b78c6fc861bcf1955d3db0c016779886add1f207
+  ref: cddb8adeba11c4a37baba41ac57869d9c04ac1b5
 - kind: local
   path: files/dux-greeter
 - kind: go_mod_vendor
@@ -49,8 +49,11 @@ sources:
     version: v1.1.1
     sha256sum: 6b44a843951f371b7010c754ecc3cabefe815d5ced1c5b9409fb2d697e8a890d
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261020163124-e2ca52bdf500
-    sha256sum: e034b77eaf9c77d722a4e0252b3f64f11b3f63db1141c512c4572ff807291692
+    version: v1.6.3-0.20261216154352-fb41940152d7
+    sha256sum: 330aa1451dd300fc4e4a990d2bb2e12c6b1bf1f51f78070285427f5ed7b8fef8
+  - module: github.com/ebitengine/purego
+    version: v0.11.3
+    sha256sum: 794b433246c662b29a0b48f2f07b1814bfe15ca61744de88f05d18d7795f77c2
   - module: github.com/go-logfmt/logfmt
     version: v0.6.1
     sha256sum: 20f61151ffe33e64602b3a0db4eaed9ef60a84398a4a495a7434ffb90635751b
@@ -102,7 +105,6 @@ sources:
   - module: gopkg.in/yaml.v3
     version: v3.0.1
     sha256sum: aab8fbc4e6300ea08e6afe1caea18a21c90c79f489f52c53e2f20431f1a9a015
-
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-make.bst
 - freedesktop-sdk.bst:components/git.bst
@@ -110,13 +112,13 @@ build-depends:
 - freedesktop-sdk.bst:components/tar.bst
 
 depends:
-- desktop/quickshell.bst
+- deps/dux-qt-runtime.bst
 
 runtime-depends:
 - core/greetd.bst
 
 variables:
-  make-args: build GOFLAGS="${GOFLAGS}" BUILD_TIME=2011-11-10_15:00:00
+  make-args: build GOFLAGS="${GOFLAGS}" BUILD_TIME=2011-11-10_15:00:00 QTRUNTIME=0
 
 config:
   build-commands:
