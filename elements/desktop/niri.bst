@@ -9,6 +9,8 @@ sources:
   - "*-rc*"
   - "*-alpha*"
   ref: v26.04-0-g8ed0da44d974c32c6877d2f4630c314da0717ecb
+- kind: patch
+  path: patches/niri/0001-Use-libdisplay-info-fork-supporting-0.4-4916.patch
 - kind: cargo2
   ref:
   - kind: registry
@@ -799,18 +801,27 @@ sources:
     name: libc
     version: 0.2.185
     sha: 52ff2c0fe9bc6cb6b14a0592c2ff4fa9ceb83eea9db979b0487cd054946a2b8f
-  - kind: registry
+  - kind: git
+    commit: a2890463af474e4ec3f0037d54d53caba2b9f38b
+    repo: github:PolyMeilex/libdisplay-info-rs
+    query:
+      rev: a2890463af474e4ec3f0037d54d53caba2b9f38b
     name: libdisplay-info
     version: 0.3.0
-    sha: 59fd96dbb2381ff31f314f07accbdf8550febdcc5cd8761ecaf7c1763361c359
-  - kind: registry
+  - kind: git
+    commit: a2890463af474e4ec3f0037d54d53caba2b9f38b
+    repo: github:PolyMeilex/libdisplay-info-rs
+    query:
+      rev: a2890463af474e4ec3f0037d54d53caba2b9f38b
     name: libdisplay-info-derive
     version: 0.1.1
-    sha: 8dc2c710cf5819e91220a446d9e64acc6814386cc22c509c3f0df83c0b874a98
-  - kind: registry
+  - kind: git
+    commit: a2890463af474e4ec3f0037d54d53caba2b9f38b
+    repo: github:PolyMeilex/libdisplay-info-rs
+    query:
+      rev: a2890463af474e4ec3f0037d54d53caba2b9f38b
     name: libdisplay-info-sys
     version: 0.3.0
-    sha: 26590d55b8819f9c6b0d95d9d12dc9edbfd1f2413e88814a33b631ac049bb51f
   - kind: registry
     name: libloading
     version: 0.8.9
