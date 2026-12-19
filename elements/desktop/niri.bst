@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:niri-wm/niri.git
   track: main
-  ref: v26.04-378-g042784b74fa9bcdb94818cd16d65a983981694e9
+  ref: v26.04-385-g5e10102d8fb6c0273ac4993cf025c094972d601e
 - kind: cargo2
   ref:
   - kind: registry
@@ -1301,10 +1301,10 @@ sources:
     version: 0.3.3
     sha: e8e2fb0f499abb4d162f2bedad68f5ef91a1682b5a03596ddb67efd37768d100
   - kind: git
-    commit: 82b88fd40dfe0c15bf2823d20964082911909d1c
+    commit: ac5991ed2ac4280bf2af99003f21279dc7a9275f
     repo: github:Smithay/smithay.git
     query:
-      rev: 82b88fd40dfe0c15bf2823d20964082911909d1c
+      rev: ac5991ed2ac4280bf2af99003f21279dc7a9275f
     name: smithay
     version: 0.7.0
   - kind: registry
@@ -1312,10 +1312,10 @@ sources:
     version: 0.21.1
     sha: 74dc9ee14b0fdcb535f9556141bacac070c994a977d2240ee455d7438a617f00
   - kind: git
-    commit: 82b88fd40dfe0c15bf2823d20964082911909d1c
+    commit: ac5991ed2ac4280bf2af99003f21279dc7a9275f
     repo: github:Smithay/smithay.git
     query:
-      rev: 82b88fd40dfe0c15bf2823d20964082911909d1c
+      rev: ac5991ed2ac4280bf2af99003f21279dc7a9275f
     name: smithay-drm-extras
     version: 0.1.0
   - kind: registry
