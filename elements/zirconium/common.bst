@@ -13,7 +13,7 @@ sources:
 - kind: git_repo
   url: github:zirconium-dev/zirconium.git
   track: main
-  ref: 2367069c9df63f4565e8d80a7ba167b82c727a1c
+  ref: 6976aa4692a2495f65e6ba40711d21079bb8782a
 - kind: local
   path: files/zirconium/policy.json
 
