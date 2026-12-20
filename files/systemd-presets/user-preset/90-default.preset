@@ -1,0 +1,11 @@
+# Good sane defaults, some of which are ripped from fedora's 90-default-user.preset file
+
+enable dbus-broker.service
+enable dbus.socket
+enable mpris-proxy.service
+enable obex.service
+enable pipewire-pulse.socket
+enable pipewire.socket
+enable wireplumber.service
+enable xdg-desktop-portal-rewrite-launchers.service
+enable xdg-user-dirs.service

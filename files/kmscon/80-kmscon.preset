@@ -1,2 +1,3 @@
 disable kmscon.service
 disable getty@.service
+enable kmsconvt@.service
