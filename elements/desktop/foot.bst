@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: codeberg:dnkl/foot.git
   track: "*"
-  ref: 1.28.0-0-gab33c9a19d626f8d0ac0bd1adfdba21946ada948
+  ref: 1.29.0-0-gda1a14a4ebe8154ef3609ef5faf69bad4888fba9
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-meson.bst

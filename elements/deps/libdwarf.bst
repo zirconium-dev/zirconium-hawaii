@@ -1,10 +1,5 @@
 kind: meson
 
-public:
-  bst:
-    overlap-whitelist:
-    - /usr/include/dwarf.h
-
 sources:
 - kind: git_repo
   url: github:davea42/libdwarf-code
