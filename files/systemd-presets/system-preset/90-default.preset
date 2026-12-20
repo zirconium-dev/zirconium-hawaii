@@ -1,0 +1,33 @@
+# Good sane defaults, some of which are ripped from fedora's 90-default.preset file
+
+enable accounts-daemon.service
+enable auditd.service
+enable audit-rules.service
+enable bluetooth.service
+enable cups.path
+enable cups.socket
+enable dbus-broker.service
+enable dbus.socket
+enable mdmonitor.service
+enable mdmonitor-takeover.service
+enable ostree-remount.service
+enable pcscd.socket
+enable polkit.service
+enable rtkit-daemon.service
+enable smartd.service
+enable tuned-ppd.service
+enable tuned.service
+enable udisks2.service
+enable upower.service
+
+# Keeping systemd-networkd enabled with NetworkManger breaks systemd-timesyncd for some reason
+enable NetworkManager.service
+enable NetworkManager-wait-online.service
+enable NetworkManager-dispatcher.service
+disable systemd-networkd.service
+disable systemd-networkd.socket
+disable systemd-networkd-varlink.socket
+disable systemd-networkd-resolve-hook.socket
+disable systemd-network-generator.service
+disable systemd-networkd-wait-online.service
+disable systemd-networkd-persistent-storage.service

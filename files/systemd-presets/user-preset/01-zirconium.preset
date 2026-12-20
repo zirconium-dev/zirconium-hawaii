@@ -1,11 +1,16 @@
 # This is the user preset.
 
-enable dms.service
 enable chezmoi-init.service
 enable chezmoi-update.timer
-enable foot-server.service
-enable iio-niri.service
 enable dsearch.service
-# FIXME: add these
-# enable fcitx5.service
+enable dms.service
+enable foot-server.service
+enable foot-server.socket
+enable iio-niri.service
+# FIXME: add this
 # enable udiskie.service
+
+# keyrings
+enable gnome-keyring-daemon.service
+enable gnome-keyring-daemon.socket
+enable oo7-daemon.service
