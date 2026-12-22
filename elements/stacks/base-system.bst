@@ -41,6 +41,7 @@ depends:
   - freedesktop-sdk.bst:components/lvm2.bst
   - freedesktop-sdk.bst:components/man-db.bst
   - freedesktop-sdk.bst:components/man-pages.bst
+  - freedesktop-sdk.bst:components/nano.bst
   - freedesktop-sdk.bst:components/openssh.bst
   - freedesktop-sdk.bst:components/openssh-systemd.bst
   - freedesktop-sdk.bst:components/pciutils.bst
