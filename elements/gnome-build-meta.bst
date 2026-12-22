@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: gnome:gnome-build-meta.git
   track: master
-  ref: 49-branchpoint-1252-g1deb348b4ea0cc1b2f8ee28a370e930468b098f6
+  ref: 49-branchpoint-1259-g704fef3b5abf1b8a2a6ff1812847ba6dd64900e9
 - kind: patch_queue
   path: patches/gnome-build-meta
 
