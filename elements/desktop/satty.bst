@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:gabm/satty.git
   track: v*
-  ref: v0.23.0-0-g395395dca481465c7a467aacccc87d8a1209225b
+  ref: v0.23.1-0-ga10ea53b2e9504da8f616852553eabc8dc0142de
 - kind: cargo2
   ref:
   - kind: registry

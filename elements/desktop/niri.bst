@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:niri-wm/niri.git
   track: main
-  ref: v26.04-385-g5e10102d8fb6c0273ac4993cf025c094972d601e
+  ref: v26.04-394-gc8c137d15ad550a5b955b6079d8cae53525df57a
 - kind: cargo2
   ref:
   - kind: registry
@@ -723,27 +723,18 @@ sources:
     name: libc
     version: 0.2.189
     sha: 3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2
-  - kind: git
-    commit: a2890463af474e4ec3f0037d54d53caba2b9f38b
-    repo: github:PolyMeilex/libdisplay-info-rs
-    query:
-      rev: a2890463af474e4ec3f0037d54d53caba2b9f38b
+  - kind: registry
     name: libdisplay-info
-    version: 0.3.0
-  - kind: git
-    commit: a2890463af474e4ec3f0037d54d53caba2b9f38b
-    repo: github:PolyMeilex/libdisplay-info-rs
-    query:
-      rev: a2890463af474e4ec3f0037d54d53caba2b9f38b
+    version: 0.4.0
+    sha: 8a76d03f60b0fb9f6eb573e320ae6e98344801f05dd03afbd26de3f4595d3ea9
+  - kind: registry
     name: libdisplay-info-derive
-    version: 0.1.1
-  - kind: git
-    commit: a2890463af474e4ec3f0037d54d53caba2b9f38b
-    repo: github:PolyMeilex/libdisplay-info-rs
-    query:
-      rev: a2890463af474e4ec3f0037d54d53caba2b9f38b
+    version: 0.1.2
+    sha: 9fb3870e6a8f3f1b82ed9d35bade1d88f0baf3d7719bfcac32ddeefb035d1638
+  - kind: registry
     name: libdisplay-info-sys
-    version: 0.3.0
+    version: 0.4.0
+    sha: fb91b9cdfe1b82f84c79c2206f20bfed429c6074fe25801a957fae5af30ae63f
   - kind: registry
     name: libloading
     version: 0.8.9
@@ -1301,10 +1292,10 @@ sources:
     version: 0.3.3
     sha: e8e2fb0f499abb4d162f2bedad68f5ef91a1682b5a03596ddb67efd37768d100
   - kind: git
-    commit: ac5991ed2ac4280bf2af99003f21279dc7a9275f
+    commit: 907cdaa774f9d7d62a2767a4de98bd4c6780df12
     repo: github:Smithay/smithay.git
     query:
-      rev: ac5991ed2ac4280bf2af99003f21279dc7a9275f
+      rev: 907cdaa774f9d7d62a2767a4de98bd4c6780df12
     name: smithay
     version: 0.7.0
   - kind: registry
@@ -1312,10 +1303,10 @@ sources:
     version: 0.21.1
     sha: 74dc9ee14b0fdcb535f9556141bacac070c994a977d2240ee455d7438a617f00
   - kind: git
-    commit: ac5991ed2ac4280bf2af99003f21279dc7a9275f
+    commit: 907cdaa774f9d7d62a2767a4de98bd4c6780df12
     repo: github:Smithay/smithay.git
     query:
-      rev: ac5991ed2ac4280bf2af99003f21279dc7a9275f
+      rev: 907cdaa774f9d7d62a2767a4de98bd4c6780df12
     name: smithay-drm-extras
     version: 0.1.0
   - kind: registry
