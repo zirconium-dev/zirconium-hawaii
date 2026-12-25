@@ -12,7 +12,7 @@ sources:
 - kind: git_repo
   url: github:OpenGamingCollective/cardwire.git
   track: "v*"
-  ref: v0.12.4-0-g04cd4f2dc378ff5f57a74509225b05c7bdfe2631
+  ref: v0.12.5-0-g0c3a636ffc1ccdcf24b8707b56eadd3a0d9215b7
   exclude:
   - "*-rc*"
   - "*-alpha*"
