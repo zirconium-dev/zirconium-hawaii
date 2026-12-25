@@ -12,6 +12,7 @@ enable mdmonitor.service
 enable mdmonitor-takeover.service
 enable ostree-remount.service
 enable pcscd.socket
+enable polkit-agent-helper.socket
 enable polkit.service
 enable rtkit-daemon.service
 enable smartd.service
