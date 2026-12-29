@@ -8,14 +8,17 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: master
-  ref: v2.2.0-47-g3975356d2919ac06780d3447e895e84b56b26be3
+  ref: v2.2.0-139-g5bcb1983c2981d1d4d0393e1d631741aae7e9f65
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: 6f08904fdc1e8bcc72657fe603c6b479ec62a9b2
+  ref: 1f9fdecad78cf85effc599bfa5c813eea7370dbf
 - kind: go_mod_vendor
   directory: core
   ref:
+  - module: github.com/BurntSushi/toml
+    version: v1.5.0
+    sha256sum: a10c8d3d6c4a9b73dc885464245eec6b27d64f430d6979389cd9c58adde15855
   - module: github.com/Microsoft/go-winio
     version: v0.6.4
     sha256sum: 0bb0285b68150970584752c9792137af693579c51ae5ff9c082d031f5b9cfdf1
@@ -86,11 +89,11 @@ sources:
     version: v2.9.1
     sha256sum: a2d0cc692915eb3a0558fe4afae2596d8d86497ad95d59f589f4d57306dbb76d
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261216154352-fb41940152d7
-    sha256sum: 330aa1451dd300fc4e4a990d2bb2e12c6b1bf1f51f78070285427f5ed7b8fef8
+    version: v1.6.3-0.20261227142709-7f516ed7904a
+    sha256sum: 8eab8d284c3d2318c281cb4257c42b9a9ce48875c13970a161fa2714a1340f22
   - module: github.com/duxlabs-dev/dux-gop
-    version: v1.6.3-0.20261215172029-fc878a9776de
-    sha256sum: ca55ca1a88fef3ac1d986bd3b4c161f8a66df783448808f44034b19446832dde
+    version: v1.6.3-0.20261225151223-6fb1d5a4ba25
+    sha256sum: 67ead00f5df92d8c139461b9ada57414c7a34b078d47253be315893bc782bfd8
   - module: github.com/duxlabs-dev/dux-icons
     version: v0.4.2-0.20261221074223-c6307648cb91
     sha256sum: 47334d6a76a7afec3e1048eec7da540599304a9f885867fc513c42e71f831b6d

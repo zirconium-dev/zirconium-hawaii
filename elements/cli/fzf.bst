@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:junegunn/fzf.git
   track: v*
-  ref: v0.76.0-0-g96b2a98076a60bfd837fff21ffa57ca4c671c3ef
+  ref: v0.77.0-0-gd93e5f50dda634a158f4f857a8df397a3e22c4a8
 - kind: go_mod_vendor
   ref:
   - module: github.com/charlievieth/fastwalk

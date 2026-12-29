@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:dell/dkms.git
   track: "v*.*.*"
-  ref: v3.5.1-0-gcb46b0edab2302f5f992c2b68d0e654290456652
+  ref: v3.5.2-0-g7630ccce13767a8bb666cd621b777a442aa3d549
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-make.bst

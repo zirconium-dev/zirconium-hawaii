@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: codeberg:dnkl/fcft.git
   track: "*"
-  ref: 3.3.3-0-g38de2ae450df667ac71ba4811fe535aa1954a217
+  ref: 3.4.1-0-g11f3e6dfd9937f3651f0b84c06e9b0b8b26fc89f
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-meson.bst
