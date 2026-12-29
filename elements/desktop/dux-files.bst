@@ -4,11 +4,11 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-files.git
   track: master
-  ref: v2.2.0-22-ge989edaed8950c6ec7900d4b543c07c1165594db
+  ref: v2.2.0-24-g21fd21094b0576a6f2e90373d23250e00af01a5c
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: 1f9fdecad78cf85effc599bfa5c813eea7370dbf
+  ref: ea26fe53eb3ab0d1ceb3b72c9bc12fe4b528cacc
 - kind: go_mod_vendor
   directory: core
   ref:
@@ -58,8 +58,8 @@ sources:
     version: v0.7.0
     sha256sum: 601684f1d3cfc8391cbaf7e5973b0485db6a5037426d9cccf47935ca0a4d65dd
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261227142709-7f516ed7904a
-    sha256sum: 8eab8d284c3d2318c281cb4257c42b9a9ce48875c13970a161fa2714a1340f22
+    version: v1.6.3-0.20261228052315-a319ed754767
+    sha256sum: e7e2f1783165c3cc8d99b79222ac4fc127b5e0c4e8b68d05bae2e25d39f53670
   - module: github.com/ebitengine/purego
     version: v0.11.3
     sha256sum: 794b433246c662b29a0b48f2f07b1814bfe15ca61744de88f05d18d7795f77c2
