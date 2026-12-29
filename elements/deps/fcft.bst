@@ -17,6 +17,7 @@ depends:
 - freedesktop-sdk.bst:components/pixman.bst
 - freedesktop-sdk.bst:components/freetype.bst
 - freedesktop-sdk.bst:components/harfbuzz.bst
+- deps/resvg.bst
 - deps/utf8proc.bst
 
 variables:
