@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-qt-runtime.git
   track: 'v*.*.*'
-  ref: v0.4.89-0-ge2db87ee9595f980c1bdac33b905aab0bddfb333
+  ref: v0.4.93-0-g46e7e9d27ab3d12aef480b71084545b0ed2d98d2
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-cmake.bst

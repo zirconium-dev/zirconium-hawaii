@@ -10,13 +10,13 @@ sources:
   - arch == "aarch64":
       url: github_files:twpayne/chezmoi/releases/download/v{version}/chezmoi_{version}_linux_arm64.apk
       ref:
-        version: 2.75.0
-        sha256sum: 277abf143d82647c34fbcc3bb09f89f5f91edb0ae459019682a0e7f531714e9e
+        version: 2.75.1
+        sha256sum: 8d139b3a83309a75427365ca0a74e399b4d07c83ecb987a4d2f81bb623c24a48
   - arch == "x86_64":
       url: github_files:twpayne/chezmoi/releases/download/v{version}/chezmoi_{version}_linux_amd64.apk
       ref:
-        version: 2.75.0
-        sha256sum: 0839834e1eb3a893a3b9f6ccd2861d22df363cfadebdb533e8b4e52b07540368
+        version: 2.75.1
+        sha256sum: a630041adc97d9c5b84aba73c500416336a5449592fb70be390b02a7e25b3cbe
 build-depends:
 - freedesktop-sdk.bst:public-stacks/runtime-gnu.bst
 
