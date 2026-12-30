@@ -8,14 +8,17 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: 'v*.*.*'
-  ref: v2.2.1-0-g52f8e6d44ec9b71078787df55e31fa548709e003
+  ref: v2.2.2-0-g1b79d834892af52a1cdbb0e94f332f778aa544c2
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
-  ref: e34fbea8972dfa64049ffc4cfd009d94cde0ee9e
+  ref: ea26fe53eb3ab0d1ceb3b72c9bc12fe4b528cacc
 - kind: go_mod_vendor
   directory: core
   ref:
+  - module: github.com/BurntSushi/toml
+    version: v1.5.0
+    sha256sum: a10c8d3d6c4a9b73dc885464245eec6b27d64f430d6979389cd9c58adde15855
   - module: github.com/Microsoft/go-winio
     version: v0.6.4
     sha256sum: 0bb0285b68150970584752c9792137af693579c51ae5ff9c082d031f5b9cfdf1
@@ -86,14 +89,14 @@ sources:
     version: v2.9.1
     sha256sum: a2d0cc692915eb3a0558fe4afae2596d8d86497ad95d59f589f4d57306dbb76d
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261216154352-fb41940152d7
-    sha256sum: 330aa1451dd300fc4e4a990d2bb2e12c6b1bf1f51f78070285427f5ed7b8fef8
+    version: v1.6.3-0.20261229174047-1ac9346dc5ef
+    sha256sum: de83d5ce07482cc2750b491b2e23fa7895bdd5101ca52d9b0b5b161c105a8f97
   - module: github.com/duxlabs-dev/dux-gop
-    version: v1.6.3-0.20261215172029-fc878a9776de
-    sha256sum: ca55ca1a88fef3ac1d986bd3b4c161f8a66df783448808f44034b19446832dde
+    version: v1.6.3-0.20261225151223-6fb1d5a4ba25
+    sha256sum: 67ead00f5df92d8c139461b9ada57414c7a34b078d47253be315893bc782bfd8
   - module: github.com/duxlabs-dev/dux-icons
-    version: v0.4.2-0.20261218165525-ca8465f1ab1d
-    sha256sum: 10251b5fd2ce012bf995b94376a5dba13db24adf089e79c783962f83097c6c8a
+    version: v0.4.2-0.20261227104440-20de38b41553
+    sha256sum: 157675bc81312b828c583f9d0e765d7917ac5105efae09a146eca1d37dbc5a1f
   - module: github.com/ebitengine/purego
     version: v0.11.3
     sha256sum: 794b433246c662b29a0b48f2f07b1814bfe15ca61744de88f05d18d7795f77c2
