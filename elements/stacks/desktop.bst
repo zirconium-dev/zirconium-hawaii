@@ -22,7 +22,6 @@ depends:
   - desktop/iio-niri.bst
   - desktop/input-remapper.bst
   - desktop/niri.bst
-  - desktop/satty.bst
   - desktop/xdg-native-messaging-proxy.bst
   - desktop/xdg-terminal-exec.bst
   - desktop/xdg-terminal-exec-nautilus.bst
