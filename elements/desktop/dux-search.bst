@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-search.git
   track: 'v*.*.*'
-  ref: v2.2.1-0-g5fe0dc9496fde1e1f59dffe9f57b0661e893a8cb
+  ref: v2.2.2-0-g8b973f14204adc65b10c3456865dd6712bc5e65c
 - kind: go_mod_vendor
   ref:
   - module: github.com/AvengeMedia/dankgo

@@ -4,7 +4,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-gop.git
   track: 'v*.*.*'
-  ref: v2.2.1-0-g8a797993f9d01ad9c3cde866dc5b52ef65e962e5
+  ref: v2.2.2-0-gf92b2813209ea52fe2b7c6da8c87cff11a0c6130
 - kind: go_mod_vendor
   ref:
   - module: github.com/aymanbagabas/go-osc52/v2

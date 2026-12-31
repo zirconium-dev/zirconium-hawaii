@@ -8,7 +8,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-greeter.git
   track: 'master'
-  ref: v2.2.0-17-g3744380aae736b8294d7497e8d1fa62ebb570640
+  ref: v2.2.0-20-g3d46b8f6f2f8887a282bd115d12c426c7e6a2a4f
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
@@ -49,8 +49,8 @@ sources:
     version: v1.1.1
     sha256sum: 6b44a843951f371b7010c754ecc3cabefe815d5ced1c5b9409fb2d697e8a890d
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261228052315-a319ed754767
-    sha256sum: e7e2f1783165c3cc8d99b79222ac4fc127b5e0c4e8b68d05bae2e25d39f53670
+    version: v1.6.3-0.20261229174047-1ac9346dc5ef
+    sha256sum: de83d5ce07482cc2750b491b2e23fa7895bdd5101ca52d9b0b5b161c105a8f97
   - module: github.com/ebitengine/purego
     version: v0.11.3
     sha256sum: 794b433246c662b29a0b48f2f07b1814bfe15ca61744de88f05d18d7795f77c2

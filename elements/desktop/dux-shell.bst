@@ -8,7 +8,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: master
-  ref: v2.2.0-152-g644385d98756dd939034c06228de2dace25408b9
+  ref: v2.2.0-176-g17e6006e3c288482c4d4409017893656976e3529
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
@@ -89,8 +89,8 @@ sources:
     version: v2.9.1
     sha256sum: a2d0cc692915eb3a0558fe4afae2596d8d86497ad95d59f589f4d57306dbb76d
   - module: github.com/duxlabs-dev/dux-go
-    version: v1.6.3-0.20261228052315-a319ed754767
-    sha256sum: e7e2f1783165c3cc8d99b79222ac4fc127b5e0c4e8b68d05bae2e25d39f53670
+    version: v1.6.3-0.20261229174047-1ac9346dc5ef
+    sha256sum: de83d5ce07482cc2750b491b2e23fa7895bdd5101ca52d9b0b5b161c105a8f97
   - module: github.com/duxlabs-dev/dux-gop
     version: v1.6.3-0.20261225151223-6fb1d5a4ba25
     sha256sum: 67ead00f5df92d8c139461b9ada57414c7a34b078d47253be315893bc782bfd8

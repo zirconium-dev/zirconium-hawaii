@@ -5,7 +5,7 @@ sources:
 - kind: git_repo
   url: github:ublue-os/uupd.git
   track: v*
-  ref: v1.5.10-0-g63f97b0a61b06b39e683993f03c7a096775ede13
+  ref: v1.6.0-0-g0e849b19aa117ca03063350c1aebff13e1a7e4db
 
 build-depends:
 - freedesktop-sdk.bst:public-stacks/buildsystem-make.bst
