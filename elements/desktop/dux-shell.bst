@@ -8,7 +8,7 @@ sources:
 - kind: git_repo
   url: github:duxlabs-dev/dux-shell.git
   track: master
-  ref: v2.2.0-176-g17e6006e3c288482c4d4409017893656976e3529
+  ref: v2.2.0-185-g6de2fe473165def98de97cdc54f39a4ab8f2f1d9
 - kind: git_module
   url: github:duxlabs-dev/dux-qml-common
   path: dux-qml-common
